@@ -1,25 +1,9 @@
-あすよりホームページ更新版
+あすよりホームページ リニューアル版
 
-【ファイル構成】
-- index.html：ホーム
-- about.html：あすよりについて
-- apps.html：アプリ・ゲーム一覧
-- baseball-frontier.html：BASEBALL FRONTIER詳細
-- michikusa.html：MICHIKUSA詳細
-- asumate.html：ASUMATE詳細
-- toto-express-driver.html：TOTO EXPRESS DRIVER詳細
-- safety.html：安全への取り組み
-- news.html：お知らせ
-- contact.html：お問い合わせ
-- style.css：共通デザイン・アニメーション
-- script.js：メニュー、表示設定、スクロール演出
+このフォルダー内のファイルをすべてGitHubリポジトリのトップ階層へアップロードしてください。index.htmlがリポジトリ直下に置かれるようにしてください。
 
-【使い方】
-すべてのファイルを同じフォルダーに置き、index.htmlを開いてください。
-公開サーバーへアップロードする場合も、フォルダー内のファイルをまとめてアップロードしてください。
+主な更新：デザイン全面刷新／ゲーム名を「明日和国ライフ＆レール」に変更／2026年12月13日（日）公開予定を掲載／こども会議のお知らせと紹介ページを追加。
 
-【注意】
-- BASEBALL FRONTIERは「企画・開発中」、MICHIKUSAとASUMATEは「企画中」、TOTO EXPRESS DRIVERは「開発中」としています。
-- 公開日が確定していないものは「近日公開」と表記していません。
-- お問い合わせフォームや実際の受付機能は、運営体制が整う前提で追加していません。
-- 旧ホームページの内容を土台に、複数ページ構成へ整理した更新版です。
+注意：公開予定日は予定で、開発状況により変更される場合があります。こども会議は準備中で、投稿受付・参加募集はまだ開始していません。お問い合わせフォームは未設置です。
+
+GitHub Pagesでは同名ファイルを新しい内容に置き換え、新規ファイル asuwa-life-rail.html と kodomo-kaigi.html も追加してください。旧ファイル toto-express-driver.html は新しいページへ転送するため残しています。
