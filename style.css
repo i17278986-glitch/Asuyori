@@ -12,3 +12,4 @@
 .game-intro-lead h2{font-size:clamp(1.5rem,3.2vw,2.3rem)}
 .game-intro-lead p{color:var(--muted);font-size:1.03rem}
 @media(max-width:580px){.game-keyvisual{border-radius:14px;margin-bottom:24px}.game-keyvisual figcaption{font-size:.78rem;padding:9px 11px}.game-intro-lead{text-align:left}}
+\n/* Student-led identity and philosophy refinements */\n.creator-note{display:inline-block;margin:4px 0 0;padding:7px 12px;border-left:3px solid var(--orange);background:#fffefaad;color:var(--muted);font-size:.88rem;border-radius:0 10px 10px 0}.philosophy-sub{padding-top:10px;border-top:1px solid #ffffff55;font-weight:700}\n
