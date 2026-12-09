@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17263d"><meta name="description" content="あすよりプロジェクトの推理アドベンチャー『灰色の証言』。証拠を集め、証言を照合し、自分の推理で真相に迫ろう。"><meta property="og:type" content="website"><meta property="og:title" content="灰色の証言｜あすよりプロジェクト"><meta property="og:description" content="真実は、いつも誰かの言葉の中に隠れている。あなた自身の推理で真相にたどり着け。"><meta name="color-scheme" content="light">
+<title>灰色の証言｜あすよりプロジェクト</title>
+<style>
+:root{--navy:#17263d;--blue:#2c4663;--paper:#f4f1ea;--ink:#202b39;--muted:#697789;--gold:#d9ad65;--line:#e4dfd5;--green:#4e8068;--red:#a94f4c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Yu Gothic",Meiryo,sans-serif;line-height:1.75}
+header{background:var(--navy);color:#fff;padding:12px max(16px,calc((100vw - 980px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;letter-spacing:.13em}.brand small{display:block;color:#c4cfdb;font-size:10px;letter-spacing:.14em}
+main{max-width:980px;margin:auto;padding:20px 14px 55px}.hero{min-height:340px;border-radius:19px;padding:clamp(25px,6vw,55px);background:radial-gradient(ellipse at 78% 22%,rgba(217,173,101,.18),transparent 32%),linear-gradient(125deg,#101d30 0%,#1c3249 58%,#263c50 100%);color:#fff;display:flex;flex-direction:column;justify-content:center}.kicker{font-size:11px;letter-spacing:.24em;color:var(--gold);font-weight:850}.hero h1{font-size:clamp(38px,8vw,68px);line-height:1.12;letter-spacing:.07em;margin:12px 0}.hero p{max-width:620px;color:#e0e7ed}.hero .sub{font-size:12px;letter-spacing:.14em;color:#c6d1dc}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:clamp(17px,3.5vw,27px);margin:14px 0;box-shadow:0 7px 22px #17263d08}h2{font-size:21px;margin:0 0 12px}h3{font-size:16px;margin:0 0 6px}.muted{color:var(--muted)}.small{font-size:12px}.tag{display:inline-block;background:#edf0f3;color:#41546b;border-radius:99px;padding:3px 10px;font-size:11px;font-weight:750;margin:2px}
+button{font:inherit;font-weight:750;border:0;border-radius:10px;background:var(--navy);color:#fff;padding:11px 16px;cursor:pointer}button:hover{filter:brightness(1.13)}button:disabled{opacity:.4;cursor:not-allowed}button.gold{background:var(--gold);color:#1d2938}button.light{background:#e9edf1;color:#24364c}button.line{background:#fff;color:var(--navy);border:1px solid #ccd4dc}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.actions button{min-width:125px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.tile{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}.tile p{font-size:13px;color:#596779;margin:5px 0}hr{border:0;border-top:1px solid var(--line);margin:17px 0}
+.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.progress{height:6px;background:#e8e9e9;border-radius:9px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--gold);width:0;transition:.2s}.chapterbar{background:#f1f3f5;border-radius:9px;padding:9px 12px;font-size:12px;color:#536277}
+.story{font-size:15px;line-height:2;white-space:pre-line}.dialogue{border-left:3px solid var(--gold);padding:9px 13px;margin:11px 0;background:#faf8f3;border-radius:0 9px 9px 0}.dialogue b{display:block;font-size:12px;color:#65758a;margin-bottom:3px}.dialogue p{margin:0}
+.option{display:block;width:100%;text-align:left;background:#f0f2f4;color:var(--ink);margin:8px 0;border:1px solid #e0e5e9}.option:hover{background:#e7edf2}.option.chosen{outline:2px solid var(--gold);background:#fff9ed}
+.clue{border:1px solid #e6e0d4;border-radius:10px;padding:12px;margin:9px 0;background:#fbfaf7}.clue b{display:block;color:#3a4c60}.person{display:flex;gap:12px;align-items:flex-start}.avatar{width:44px;height:44px;border-radius:50%;background:#e7ebef;color:#2b4058;display:grid;place-items:center;font-weight:850;flex:none}.person p{margin:3px 0;font-size:13px}.note{background:#eef3f6;border-radius:10px;padding:12px;color:#43566b;font-size:13px;margin:11px 0}.warn{background:#f8eeee;border-left:3px solid var(--red);padding:11px 13px;border-radius:0 9px 9px 0;font-size:13px}
+input,textarea{width:100%;padding:11px;border:1px solid #ccd4dc;border-radius:9px;font:inherit;margin:7px 0 12px}footer{text-align:center;color:#87909b;font-size:11px;padding:24px}
+@media(max-width:540px){header{padding:11px 14px}main{padding:13px 10px 40px}.hero{min-height:290px}.actions button{flex:1}.panel{border-radius:12px}}
+
+/* Subtle motion for a calm, cinematic mystery atmosphere */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softGlow{0%,100%{text-shadow:0 0 0 rgba(217,173,101,0)}50%{text-shadow:0 0 13px rgba(217,173,101,.28)}}
+@keyframes slowDrift{0%,100%{background-position:center center}50%{background-position:52% 48%}}
+main{animation:fadeUp .55s ease both}
+.hero{animation:slowDrift 18s ease-in-out infinite alternate}
+.hero h1{animation:fadeUp .8s .12s ease both}
+.hero .kicker{animation:softGlow 4s ease-in-out infinite}
+.panel{animation:fadeUp .45s ease both}
+.tile{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.tile:hover{transform:translateY(-3px);box-shadow:0 10px 22px #17263d12;border-color:#d4c4a6}
+button{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 13px #17263d20}
+.option{transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.option:hover{transform:translateX(3px)}
+.clue,.dialogue{animation:fadeUp .35s ease both}
+.progress span{transition:width .45s ease}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+:focus-visible{outline:3px solid #d9ad65;outline-offset:3px}
+button:focus-visible,.option:focus-visible{position:relative;z-index:1}
+button:active:not(:disabled){transform:translateY(0)}
+button:disabled{cursor:not-allowed}
+.hero{position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.025) 50%,transparent 100%);transform:translateX(-100%);animation:scan 12s ease-in-out infinite}
+@keyframes scan{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+.story{overflow-wrap:anywhere}
+#content .dialogue{white-space:normal}
+#choices{align-items:center}
+footer{padding-bottom:max(24px,env(safe-area-inset-bottom))}
+@media print{header,.actions,footer{display:none!important}body{background:#fff}.panel{box-shadow:none;break-inside:avoid}}
+
+</style></head><body>
+<header><div class="brand">ASUYORI PROJECT<small>明日へ、あなたと。</small></div><span class="small">STORY MYSTERY　｜　WEB EDITION</span></header>
+<main>
+<section id="home">
+<div class="hero"><div class="kicker">A MYSTERY ADVENTURE</div><div class="sub">あすよりプロジェクト オリジナルゲーム</div><h1>灰色の証言</h1><p>真実は、いつも誰かの言葉の中に隠れている。証拠を集め、沈黙の意味を読み、あなた自身の推理で真相にたどり着け。</p><div class="actions"><button class="gold" onclick="start()">ゲームを始める</button><button class="light" onclick="how()">遊び方</button><button class="light" onclick="loadGame()">続きから</button></div></div>
+<div class="panel"><div class="topline"><h2>事件ファイル</h2><span class="tag">SEASON 1</span></div><div class="grid">
+<div class="tile"><span class="tag">CHAPTER 01</span><h3>消えた企画書</h3><p>文化祭の最終企画書が消えた。3人の証言に隠された違和感を追う。</p><span class="small muted">公開版・プレイ可能</span></div>
+<div class="tile"><span class="tag">CHAPTER 02</span><h3>届かなかったメッセージ</h3><p>全員に送ったはずの連絡。なぜ一人だけ知らなかったのか。</p><span class="small muted">公開版・プレイ可能</span></div>
+<div class="tile"><span class="tag">CHAPTER 03</span><h3>最後の投票</h3><p>匿名投票の結果が発表直前に変わった。誰が、何のために。</p><span class="small muted">公開版・プレイ可能</span></div>
+</div><p class="small muted">第4章・第5章は今後のアップデートで追加予定。</p></div>
+<div class="panel"><h2>この物語について</h2><p>『灰色の証言』は、会話・探索・証拠の照合・心理戦を通して事件の真相を追う推理アドベンチャーです。誰かを疑うときは、その人の言葉だけでなく、行動や状況にも目を向けてください。</p><p class="small muted">本作はフィクションです。登場人物・団体・事件は架空のものです。</p></div>
+</section>
+<section id="how" class="panel hidden"><h2>遊び方</h2><ol><li>物語を読み、会話の選択肢から質問を選びます。</li><li>現場を調べ、証拠ファイルに手がかりを集めます。</li><li>関係者の証言を比較し、矛盾を探します。</li><li>人物と根拠を選び、最後の推理を提出します。</li></ol><p class="small muted">進行状況はこのブラウザ内に自動保存されます。別の端末・ブラウザとは共有されません。ブラウザのデータ削除で消える場合があります。</p><button onclick="home()">戻る</button></section>
+<section id="game" class="hidden"><div class="panel"><div class="topline"><span class="tag" id="chapterTag">CHAPTER 01</span><span class="small muted" id="phaseName"></span></div><h2 id="phaseTitle"></h2><div class="progress" role="progressbar" aria-label="章の進行状況" aria-valuemin="0" aria-valuemax="100"><span id="bar"></span></div><div class="chapterbar" id="hint"></div></div><div class="panel"><div id="content" class="story" aria-live="polite"></div><div id="choices" class="actions"></div></div><div class="panel"><div class="topline"><h2>捜査ノート</h2><span class="tag" id="clueCount">証拠 0件</span></div><div id="clues"></div><div class="actions"><button class="line" onclick="saveGame()">進行状況を保存</button></div><p id="saveMsg" class="small muted" role="status" aria-live="polite"></p></div></section>
+<section id="ending" class="panel hidden"><div class="kicker">CASE FILE — CLOSED</div><h2 id="endTitle"></h2><div id="endBody"></div><div class="actions"><button class="gold" onclick="home()">事件ファイルへ戻る</button><button class="light" onclick="start()">最初から遊ぶ</button></div></section>
+</main><footer>© あすよりプロジェクト｜灰色の証言</footer>
+<script>
+const $=x=>document.getElementById(x);
+const chapters=[
+{title:"消えた企画書",hint:"文化祭まであと3日。最終企画書が準備室からなくなった。",opening:`六月。文化祭まで、あと三日。\n\n教室には段ボールや色紙が積み上がり、廊下からは誰かの笑い声が聞こえる。いつもより少しだけ騒がしい放課後。\n\nあなたが掲示物を片づけていると、教室のドアが勢いよく開いた。\n\n<div class="dialogue"><b>青木 ひなた</b><p>「ねえ、ちょっと聞いて！ 大変なの。最終企画書がなくなっちゃった！」</p></div>\n\nクラス展示の内容や予算、当日の役割をまとめた大切な書類。明日の確認会に必要だという。\n<div class="dialogue"><b>あなた</b><p>「最後に見たのはいつ？」</p></div><div class="dialogue"><b>ひなた</b><p>「16時ごろかな。机の上に置いたはず。鍵を持っていたのは、私と直人と玲奈の3人だけ。」</p></div>\n\nひなたは少し迷ってから、あなたを見た。\n<div class="dialogue"><b>ひなた</b><p>「お願い。一緒に調べてくれない？」</p></div>\n\nこうして、あなたの調査が始まった。`,people:[
+["青木 ひなた","実行委員長","明るく責任感が強い。今回の企画を誰よりも成功させたい。",["企画書がなくなったって聞いて、本当にびっくりしたよ。","私は職員室に提出する資料を確認していた。準備室には戻っていないよ。","準備室の前を通ったかって？ それは……通ったかもしれないけど、中には入ってない。"],"「戻っていない」と断言したあと、廊下を通った可能性は認めた。"],
+["佐伯 直人","装飾担当","口数は少ないが観察力がある。放課後はポスターを描いていた。",["僕は廊下でポスターを描いていた。準備室の中は見てない。","16時20分ごろなら、絵の具を取りに美術室へ行ったと思う。","急いで歩いていた人は見た。でも顔までは分からなかった。"],"時刻の記憶は曖昧。誰かをかばう様子もない。"],
+["水野 玲奈","記録担当","冷静で几帳面。記録や時間の管理を任されている。",["最後に企画書を見たのは16時ごろ。机の真ん中に置いてあった。","掲示物の写真を撮りに行った。準備室には戻っていない。","ひなたは提出用ファイルを持っていたと思う。でも中身までは見ていない。"],"時刻を具体的に話す。写真記録と照合できそうだ。"]
+],clues:[["机の上のクリップ","企画書をまとめていた銀色のクリップ。紙を抜き取ったあとも机に残っている。"],["準備室の窓","窓の鍵は内側から閉まっている。外から侵入した形跡はない。"],["廊下の写真","文化祭準備の記録写真。時計は16時20分。準備室前にファイルを持った人物が写る。顔は掲示物で隠れている。"],["提出用ファイルの控え","控えの表紙右下に、金色の小さな星のシールが貼られている。"],["書きかけのメモ","『このまま提出するのは少し待って。先に確認したいことがある』と書かれている。"]],
+question:"企画書を持ち出した可能性が最も高い人物は？",reasons:["「準備室には戻っていない」という断言と、16時20分の写真の記録が食い違うため。","最後に企画書を見た時刻を具体的に話したため。","廊下で作業していて、準備室の近くにいたため。","提出前に内容を直したいというメモが残っていたため。"],answer:0,why:0,truth:"企画書を持ち出したのは青木ひなた。提出前に内容の誤りを見つけ、修正しようとしていた。しかし相談できず、持ち出したことを隠してしまった。",reveal:`<div class="dialogue"><b>あなた</b><p>「準備室には戻っていないと言ったよね。でも16時20分の写真には、提出用ファイルを持った人が写っている。ファイルの特徴も一致している。」</p></div><div class="dialogue"><b>ひなた</b><p>「……ごめん。企画書を持ち出したのは私。内容に間違いがあることに気づいて、提出前に直したかった。でも、みんなに相談するのが怖くて……。」</p></div><p>ひなたは、企画書を隠したことを認めた。誰かを困らせようとしたわけではなかった。それでも、黙って持ち出したことは正しいとは言えない。</p><p>あなたは、ひなたと一緒にクラスのみんなへ事情を説明することにした。</p>`},
+{title:"届かなかったメッセージ",hint:"集合場所が変更された日。一人だけが古い場所へ向かった。",opening:`放課後、あなたのスマートフォンに玲奈からメッセージが届いた。\n\n<div class="dialogue"><b>水野 玲奈</b><p>「明日の準備、集合場所が変わったの知ってる？」</p></div>\n\nどうやら、文化祭準備の集合場所が変更されたらしい。ところが翌朝、メンバーの一人が古い集合場所で待っていた。\n\n<div class="dialogue"><b>佐伯 直人</b><p>「連絡、来てなかったんだ。誰かが送ってくれてたと思ってた。」</p></div>\n\n連絡係の小川透は、全員に送信したと言う。けれど、直人には届いていない。\n\n送信ミスか、設定の問題か。それとも、誰かが意図的に伝えなかったのか。あなたは連絡の流れを調べることにした。`,people:[
+["小川 透","連絡係","手際がよく、連絡をまとめるのが得意。",["全員に同じ内容を送ったよ。送信履歴にも残ってる。","直人だけに送らなかった？ そんなことする理由ないよ。","送信したのは前日の18時ごろ。内容も間違っていないはず。"],"送信した事実と相手が読めた事実は別。履歴の詳細が必要。"],
+["黒田 まい","会計係","慎重で、予定の変更を早めに把握していた。",["私は変更を知っていたよ。先生から聞いたから。","直人に個別に伝えたかは……覚えてない。","グループの設定は、私も触れる立場だったけど、変更した記憶はない。"],"変更を知っていたのに、伝達したかどうかが曖昧。"],
+["佐伯 直人","装飾担当","必要な連絡を待っていた参加メンバー。",["通知は来ていない。だから最初の場所に行った。","前の日は作業で忙しくて、グループを開いていない。","誰かがわざと外したとは思いたくないな。"],"通知が届かなかった理由はまだ分からない。"]
+],clues:[["送信履歴","連絡係の端末に、前日18時02分のグループ送信記録がある。"],["通知設定の記録","当日朝、グループの通知設定が一時的に変更された履歴が残る。"],["黒板の集合メモ","新しい集合場所が黒板に書かれていた。書かれたのは前日の終礼後。"],["先生の連絡ノート","集合場所の変更は前日の17時40分に決まった。"],["端末の確認記録","直人の端末ではグループ通知がオフになっていた。ただし変更者は特定できない。"]],
+question:"伝達ミスの原因として、現時点で最も根拠が強いものは？",reasons:["連絡係が送信していないから。","通知設定が変更され、直人に通知が届かなかった可能性があるから。","黒板のメモを書いた人が犯人だから。","直人がグループを開かなかったから。"],answer:1,why:1,truth:"現時点で最も根拠が強いのは通知設定の変更。ただし、誰が変更したかは特定できない。意図的な妨害と決めつける証拠はまだない。",reveal:`<div class="dialogue"><b>あなた</b><p>「送信履歴はある。でも直人の端末は通知がオフになっていた。送信したことと、相手が気づけたことは別なんだ。」</p></div><div class="dialogue"><b>透</b><p>「じゃあ、僕が送らなかったわけじゃないんだね。よかった……でも、設定を変えたのは誰なんだろう。」</p></div><p>原因の一部は分かった。しかし、通知設定を変更した人物は分からないままだ。あなたは、記録を残して今後の連絡方法を見直すことにした。</p>`},
+{title:"最後の投票",hint:"発表直前、匿名アンケートの集計結果が変わっていた。",opening:`文化祭のクラス展示を決める匿名アンケート。その結果は、誰もが納得した形で発表されるはずだった。\n\nところが発表の直前、集計表の数字が変わっていることに玲奈が気づいた。\n\n<div class="dialogue"><b>水野 玲奈</b><p>「これ、昨日確認した数字と違う。集計し直したのかな……？」</p></div>\n\n票数が変わった理由を知る人は誰もいない。入力ミスなのか、集計方法の違いなのか。それとも、結果を変えようとした人がいるのか。\n\n今回は、数字そのものだけでなく、記録が作られた順番も調べる必要がありそうだ。`,people:[
+["水野 玲奈","記録担当","集計表を作成した。数字の整合性を大切にする。",["昨日の集計は保存してあるよ。今日の表と見比べれば分かるはず。","入力し直した覚えはないけど、最後にファイルを開いたのは私。","票の数え方は、最初に決めたルール通りだよ。"],"自分が最後にファイルを開いたことを認めている。"],
+["青木 ひなた","実行委員長","クラス全体の意見をまとめようとしている。",["結果が変わったなら、発表は少し待った方がいいね。","私は集計表を見たけど、編集はしていないよ。","みんなが納得できる結果にしたい。それだけ。"],"発表を急がず、確認を優先しようとしている。"],
+["小川 透","集計補助","表計算が得意で、集計作業を手伝った。",["昨日、入力欄の形式を少し整えたよ。数字は触っていない。","集計表のコピーは自分の端末にもある。","変更履歴を見れば、どこが変わったか分かると思う。"],"入力欄の形式を変更したと話している。"]
+],clues:[["昨日の集計表","昨日の保存版では、選択肢Aが12票、Bが10票だった。"],["今日の集計表","今日の表ではAが10票、Bが12票になっている。合計票数は変わらない。"],["編集履歴","入力形式の変更と同じ時間帯に、2つのセルが編集されている。"],["投票用紙の束","無記名の用紙は合計22枚。重複や不足は見当たらない。"],["集計ルールのメモ","無効票の扱いについて、最初の説明とメモの表現に違いがある。"]],
+question:"この時点で最も適切な判断は？",reasons:["透が編集履歴に関わっているので、票を操作したと断定する。","玲奈が最後に開いたので、玲奈が犯人だと断定する。","編集履歴と集計ルールをさらに確認し、操作した人物を決めつけない。","投票用紙の枚数が合うので、集計表は正しいと判断する。"],answer:2,why:2,truth:"現時点では操作した人物を断定できない。数字の変化と編集履歴は重要だが、編集した人が意図的に票を操作したとは限らない。集計ルールの違いを確認する必要がある。",reveal:`<div class="dialogue"><b>あなた</b><p>「編集履歴だけで、誰かを犯人だと決めることはできない。まず集計ルールの違いを確認しよう。」</p></div><div class="dialogue"><b>玲奈</b><p>「そうだね。無効票の扱いが、最初の説明とメモで違っている。そこを確認しないと。」</p></div><p>あなたは、数字だけでなく集計の手順も検証することにした。疑うことと、決めつけることは違う。そのことを改めて実感した。</p>`}
+];
+let ci=0,phase=0,found=[],talked=[],person=null,reason=null,done=[false,false,false];
+const phaseLabels=["導入","現場調査","証言聴取","証拠照合","最終推理"];
+function show(id){["home","how","game","ending"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function home(){show("home")}
+function how(){show("how")}
+function start(n=0){ci=n;phase=0;found=[];talked=[];person=null;reason=null;show("game");render()}
+function setScene(title,html,buttons){$("phaseTitle").textContent=title;$("content").innerHTML=html;$("choices").innerHTML=buttons}
+function render(){saveProgress();const c=chapters[ci];$("chapterTag").textContent="CHAPTER "+String(ci+1).padStart(2,"0");$("phaseName").textContent=phaseLabels[phase];$("bar").style.width=((phase+1)/5*100)+"%";$("bar").parentElement.setAttribute("aria-valuenow",String((phase+1)*20));$("hint").textContent=c.hint;renderClues();[intro,investigate,interviews,compare,deduce][phase]()}
+function intro(){setScene("物語の始まり",chapters[ci].opening,`<button class="gold" onclick="phase=1;render()">調査を始める</button>`)}
+function investigate(){const c=chapters[ci];let h=`現場や記録を調べよう。気になるものを選ぶと、詳しい内容が表示される。`;h+=c.clues.map((x,i)=>`<button class="option ${found.includes(i)?"chosen":""}" onclick="inspect(${i})">${found.includes(i)?"✓ ":""}${x[0]} <span class="muted small">${found.includes(i)?"確認済み":"調べる"}</span></button>${found.includes(i)?`<div class="clue"><b>${x[0]}</b>${x[1]}</div>`:""}`).join("");setScene("現場・記録の調査",h,`<button class="gold" ${found.length<c.clues.length?"disabled":""} onclick="phase=2;render()">関係者の証言を聞く</button><span class="small muted">全ての手がかりを確認してください。</span>`)}
+function inspect(i){if(!found.includes(i))found.push(i);saveProgress();investigate();renderClues()}
+function interviews(){const c=chapters[ci];let h="関係者の話を読もう。発言の内容だけでなく、言い方や曖昧な部分にも注目。";h+=c.people.map((p,i)=>`<div class="tile" style="margin-top:12px"><div class="person"><div class="avatar">${p[0][0]}</div><div><h3>${p[0]} <span class="tag">${p[1]}</span></h3><p>${p[2]}</p></div></div><hr>${p[3].map(s=>`<div class="dialogue"><b>${p[0]}</b><p>「${s}」</p></div>`).join("")}<button class="line" onclick="memo(${i})">この人の証言を記録する</button>${talked.includes(i)?`<div class="note">観察メモ：${p[4]}</div>`:""}</div>`).join("");setScene("関係者への聞き取り",h,`<button class="gold" ${talked.length<3?"disabled":""} onclick="phase=3;render()">証言を照合する</button><span class="small muted">全員の話を確認してください。</span>`)}
+function memo(i){if(!talked.includes(i))talked.push(i);saveProgress();interviews()}
+function compare(){const c=chapters[ci];let h=`集めた証拠と証言を見比べよう。\n\n<div class="note"><b>考えるポイント</b><br>・証言と記録は一致しているか？<br>・その人物にしか分からない情報はあるか？<br>・証拠は何を示し、何までは示していないか？</div>`+c.clues.map((x,i)=>`<div class="clue"><b>${x[0]}</b>${x[1]}</div>`).join("");setScene("証言と証拠の照合",h,`<button class="gold" onclick="phase=4;render()">最終推理へ</button><button class="line" onclick="phase=1;render()">現場を見直す</button>`)}
+function deduce(){const c=chapters[ci];let h=`<p>${c.question}</p>`+c.people.map((p,i)=>`<button class="option ${person===i?"chosen":""}" onclick="person=${i};render()">${p[0]} — ${p[1]}</button>`).join("")+`<hr><b>その判断の根拠として最も重要なものは？</b>`+c.reasons.map((r,i)=>`<button class="option ${reason===i?"chosen":""}" onclick="reason=${i};render()">${r}</button>`).join("");setScene("最終推理",h,`<button class="gold" ${person===null||reason===null?"disabled":""} onclick="submit()">推理を提出する</button><button class="line" onclick="phase=3;render()">証拠照合に戻る</button>`)}
+function submit(){const c=chapters[ci],correct=person===c.answer&&reason===c.why;done[ci]=correct;show("ending");$("endTitle").textContent=correct?"推理成功 — 事件の真相":"推理提出 — もう一度考えよう";$("endBody").innerHTML=correct?`<p>あなたは、証言と証拠のつながりを見つけた。</p>${c.reveal}<div class="note"><b>事件ファイル・真相</b><br>${c.truth}</div><h3>CHAPTER ${String(ci+1).padStart(2,"0")} COMPLETE</h3>${ci<2?`<p>次の事件ファイルが開放された。</p><button class="gold" onclick="start(${ci+1})">次の章へ進む</button>`:`<p>現在公開されている全3章をクリアした！ 第4章・第5章は今後のアップデートで追加予定。</p>`}`:`<p>あなたの推理を聞いた関係者は、まだ説明できていない点があると話した。</p><div class="note"><b>推理の確認</b><br>正解は「${c.people[c.answer][0]}」。<br>${c.reasons[c.why]}<br><br>${c.truth}</div><p>証拠を見直して、もう一度挑戦しよう。</p><button class="gold" onclick="start(${ci})">この章をやり直す</button>`;saveProgress()}
+function renderClues(){$("clueCount").textContent="証拠 "+found.length+" / "+chapters[ci].clues.length+"件";$("clues").innerHTML=found.length?found.map(i=>`<div class="clue"><b>${chapters[ci].clues[i][0]}</b>${chapters[ci].clues[i][1]}</div>`).join(""):'<p class="small muted">まだ証拠はありません。</p>'}
+function saveProgress(){try{localStorage.setItem("asuyori_gray_progress",JSON.stringify({ci,phase,found,talked,done}));}catch(e){}}
+function saveGame(){saveProgress();$("saveMsg").textContent="この端末のブラウザに進行状況を保存しました。"}
+function loadGame(){try{
+const raw=localStorage.getItem("asuyori_gray_progress");
+if(!raw){alert("保存データがありません。");return;}
+const d=JSON.parse(raw);
+if(!d||!Number.isInteger(d.ci)||d.ci<0||d.ci>=chapters.length||!Number.isInteger(d.phase)||d.phase<0||d.phase>4){throw new Error("invalid save");}
+ci=d.ci;phase=d.phase;
+found=Array.isArray(d.found)?d.found.filter(x=>Number.isInteger(x)&&x>=0&&x<chapters[ci].clues.length):[];
+talked=Array.isArray(d.talked)?d.talked.filter(x=>Number.isInteger(x)&&x>=0&&x<chapters[ci].people.length):[];
+done=Array.isArray(d.done)?[0,1,2].map(i=>!!d.done[i]):[false,false,false];
+person=null;reason=null;show("game");render();
+}catch(e){alert("保存データを読み込めませんでした。最初から始めてください。");}}
+</script></body></html>
