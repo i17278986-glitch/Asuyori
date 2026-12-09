@@ -1,0 +1,23 @@
+更新パッケージ収録ファイル数: 21
+
+README.txt
+README_更新手順.txt
+about.html
+admin-voice.html
+admin.html
+apps.html
+assets/asuwa-life-rail-keyvisual.jpg
+asumate.html
+asuwa-life-rail.html
+baseball-frontier.html
+contact.html
+game/index.html
+gray-testimony.html
+index.html
+kodomo-kaigi.html
+michikusa.html
+news.html
+safety.html
+script.js
+style.css
+toto-express-driver.html
