@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#91b8c8">
+<title>FREE WORLD — Prototype 0.1</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#9fc7d2;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
+#game{position:fixed;inset:0}
+canvas{display:block;width:100%;height:100%}
+#vignette{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,22,34,.28),transparent 24%,transparent 72%,rgba(4,22,34,.22))}
+.panel{background:linear-gradient(145deg,rgba(14,31,42,.82),rgba(21,45,54,.66));border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 35px rgba(0,0,0,.18);backdrop-filter:blur(12px);border-radius:15px}
+#brand{position:fixed;left:18px;top:16px;padding:12px 15px;min-width:190px}
+#brand strong{font-size:15px;letter-spacing:.16em}
+#brand small{display:block;margin-top:4px;color:#c6dce2;font-size:10px;letter-spacing:.12em}
+#zone{position:fixed;top:18px;left:50%;transform:translateX(-50%);padding:9px 16px;text-align:center;min-width:160px}
+#zone b{font-size:13px;letter-spacing:.08em}
+#zone small{display:block;color:#c5dce1;font-size:10px;margin-top:3px}
+#stats{position:fixed;right:18px;top:16px;padding:11px 14px;text-align:right;font-size:11px;line-height:1.8;color:#d5e5e8}
+#stats b{color:white;font-weight:650}
+#help{position:fixed;left:18px;bottom:18px;padding:11px 14px;color:#d9e8eb;font-size:11px;line-height:1.7}
+#help b{color:#fff}
+#notice{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;transition:.25s;padding:10px 17px;font-size:12px;pointer-events:none}
+#notice.show{opacity:1;transform:translate(-50%,0)}
+#controls{position:fixed;right:18px;bottom:18px;display:flex;gap:8px}
+button{border:1px solid rgba(255,255,255,.22);background:rgba(13,35,45,.78);color:white;border-radius:12px;padding:10px 13px;font:inherit;font-size:11px;backdrop-filter:blur(10px)}
+button:active{background:rgba(75,125,130,.9);transform:scale(.97)}
+#mobilePad{display:none;position:fixed;left:18px;bottom:24px;width:138px;height:138px;touch-action:none}
+#stickBase{position:absolute;inset:0;border-radius:50%;background:rgba(13,35,45,.35);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(5px)}
+#stick{position:absolute;left:44px;top:44px;width:50px;height:50px;border-radius:50%;background:rgba(232,246,246,.75);border:1px solid white;box-shadow:0 4px 15px #0004}
+#lookHint{display:none;position:fixed;right:18px;bottom:90px;color:#fff9;font-size:10px}
+@media(max-width:700px){
+ #brand{left:10px;top:10px;padding:9px 11px;min-width:0}
+ #brand strong{font-size:12px}#brand small{font-size:8px}
+ #zone{top:10px;min-width:120px;padding:8px 10px}
+ #zone b{font-size:11px}#zone small{font-size:9px}
+ #stats{right:10px;top:60px;padding:7px 10px;font-size:9px}
+ #help{display:none}
+ #controls{right:10px;bottom:12px;gap:5px;flex-direction:column}
+ button{padding:9px 10px;font-size:10px}
+ #mobilePad{display:block}
+ #lookHint{display:block}
+}
+
+#mainMenu{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:flex-start;padding:clamp(24px,7vw,100px);background:linear-gradient(90deg,rgba(5,18,27,.82),rgba(5,18,27,.45) 48%,rgba(5,18,27,.08)),linear-gradient(0deg,rgba(5,18,27,.35),transparent 55%);transition:opacity .65s ease,visibility .65s}
+#mainMenu.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.menuContent{width:min(470px,100%);animation:menuEnter 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes menuEnter{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.menuEyebrow{font-size:10px;letter-spacing:.28em;color:#b7d4d8;margin-bottom:15px}
+.menuTitle{font-size:clamp(42px,7vw,76px);line-height:.92;letter-spacing:.07em;font-weight:800;text-shadow:0 8px 35px #0008}
+.menuTitle span{display:block;font-size:.28em;letter-spacing:.38em;font-weight:500;margin-top:18px;color:#c7dce0}
+.menuLine{width:64px;height:2px;background:#b8d6d6;margin:27px 0 22px}
+.menuDesc{color:#d4e2e4;font-size:13px;line-height:1.9;margin-bottom:27px}
+.menuActions{display:grid;gap:10px;width:min(310px,100%)}
+.menuBtn{padding:15px 18px;text-align:left;border-radius:5px;display:flex;align-items:center;justify-content:space-between;font-size:13px;letter-spacing:.08em;background:rgba(225,241,241,.12);border:1px solid rgba(230,245,245,.4);transition:.2s}
+.menuBtn.primary{background:#e8eee8;color:#172d34;border-color:#e8eee8;font-weight:750}
+.menuBtn:hover{transform:translateX(5px);background:rgba(230,245,245,.25)}
+.menuBtn.primary:hover{background:#fff}
+.menuBtn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.menuFoot{margin-top:28px;color:#b6cbd0;font-size:10px;letter-spacing:.12em}
+#menuPanel{position:fixed;inset:0;z-index:7;display:none;align-items:center;justify-content:center;background:rgba(3,15,22,.68);backdrop-filter:blur(12px);padding:20px}
+#menuPanel.open{display:flex}
+.panelCard{width:min(430px,100%);padding:26px;background:rgba(18,39,48,.96);border:1px solid #ffffff35;border-radius:14px;box-shadow:0 25px 80px #0008}
+.panelCard h2{margin:0 0 8px;font-size:22px}
+.panelCard p{color:#c3d4d8;font-size:12px;line-height:1.8}
+.panelActions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.panelActions button{flex:1}
+#gameMenuBtn{display:none;position:fixed;right:18px;top:82px;z-index:3}
+#saveState{position:fixed;left:18px;top:104px;z-index:2;color:#e4efef;font-size:10px;text-shadow:0 1px 5px #000}
+#gameMenuBtn.visible{display:block}
+@media(max-width:700px){
+ #mainMenu{padding:25px;background:linear-gradient(90deg,rgba(5,18,27,.77),rgba(5,18,27,.22)),linear-gradient(0deg,rgba(5,18,27,.5),transparent)}
+ .menuContent{margin-top:5vh}.menuTitle{font-size:54px}
+ .menuDesc{font-size:11px;margin-bottom:19px}.menuActions{width:min(290px,100%)}
+ .menuBtn{padding:13px 15px}
+ #gameMenuBtn{right:10px;top:118px}
+ #saveState{left:10px;top:105px}
+}
+
+</style>
+</head>
+<body>
+<div id="game"></div><div id="vignette"></div>
+<div id="mainMenu">
+ <div class="menuContent">
+  <div class="menuEyebrow">ASUYORI PRESENTS · OPEN WORLD PROJECT</div>
+  <div class="menuTitle">FREE<br>WORLD<span>自由地方で、新しい毎日を。</span></div>
+  <div class="menuLine"></div>
+  <div class="menuDesc">街へ出かける。海を眺める。山を越える。<br>行き先も、過ごし方も、あなたの自由。</div>
+  <div class="menuActions">
+   <button class="menuBtn primary" id="newGameBtn"><span>NEW GAME　新しく始める</span><span>→</span></button>
+   <button class="menuBtn" id="continueBtn"><span>CONTINUE　続きから</span><span>→</span></button>
+   <button class="menuBtn" id="settingsBtn"><span>SETTINGS　設定・セーブ情報</span><span>＋</span></button>
+  </div>
+  <div class="menuFoot">PROTOTYPE 0.2　·　端末内セーブ対応</div>
+ </div>
+</div>
+<div id="menuPanel">
+ <div class="panelCard">
+  <h2 id="panelTitle">設定・セーブ情報</h2>
+  <p id="panelText">この端末のブラウザ内にゲームデータを保存します。</p>
+  <div class="panelActions">
+   <button id="panelSave">今すぐセーブ</button>
+   <button id="panelClose">閉じる</button>
+  </div>
+ </div>
+</div>
+<button id="gameMenuBtn">☰ メニュー</button>
+<div id="saveState">SAVE DATA：未保存</div>
+
+<div id="brand" class="panel"><strong>FREE WORLD</strong><small>OPEN WORLD EXPERIENCE · PROTOTYPE 0.1</small></div>
+<div id="zone" class="panel"><b id="zoneName">中央都市</b><small id="zoneSub">自由地方 · まちを歩こう</small></div>
+<div id="stats" class="panel">TIME　<b id="clock">08:30</b><br>WEATHER　<b>晴れ</b><br>POSITION　<b id="position">0 / 0</b></div>
+<div id="help" class="panel"><b>操作方法</b><br>W A S D / 矢印キー：移動<br>マウスドラッグ：視点変更<br>Shift：走る　／　Space：ジャンプ<br>画面右下：時間・視点リセット</div>
+<div id="notice" class="panel">自由地方へようこそ。</div>
+<div id="lookHint">画面をドラッグして視点変更</div>
+<div id="mobilePad"><div id="stickBase"></div><div id="stick"></div></div>
+<div id="controls"><button id="timeBtn">☼ 時間を進める</button><button id="resetBtn">◎ 視点リセット</button></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const mount=document.querySelector('#game');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x9fc7d2);
+scene.fog=new THREE.FogExp2(0x9fc7d2,0.00072);
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,5000);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+mount.appendChild(renderer.domElement);
+
+const hemi=new THREE.HemisphereLight(0xdff3ff,0x53634d,2.0);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff0d6,2.5);sun.position.set(-350,520,260);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-500;sun.shadow.camera.right=500;sun.shadow.camera.top=500;sun.shadow.camera.bottom=-500;sun.shadow.bias=-.0002;scene.add(sun);
+
+const mat=(color,roughness=1,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+const grass=mat(0x789b65),field=mat(0x9caa65),road=mat(0x42494b),sidewalk=mat(0xb9b8a8),white=mat(0xe8e6d9);
+const buildingMats=[0xd9d4c8,0xc7d0d0,0xd8c5ad,0x9daeb2,0xe5dfd2].map(c=>mat(c));
+const darkGlass=new THREE.MeshStandardMaterial({color:0x395766,roughness:.28,metalness:.25});
+const trunk=mat(0x69503b),leafMats=[0x4f8054,0x638d55,0x789b60,0x3f704f].map(c=>mat(c));
+const water=new THREE.MeshStandardMaterial({color:0x397f9a,roughness:.24,metalness:.12,transparent:true,opacity:.91});
+const sand=mat(0xd5c49b),rock=mat(0x777e78),roof=mat(0x555b5d);
+const world=new THREE.Group();scene.add(world);
+
+function box(parent,x,y,z,w,h,d,material,cast=true,receive=true){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y+h/2,z);m.castShadow=cast;m.receiveShadow=receive;parent.add(m);return m;
+}
+function cylinder(parent,x,y,z,r1,r2,h,material,segments=8){
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),material);m.position.set(x,y+h/2,z);m.castShadow=true;parent.add(m);return m;
+}
+function tree(x,z,s=1){
+ const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s);
+ cylinder(g,0,0,0,.22,.28,2.1,trunk,7);
+ const l=new THREE.Mesh(new THREE.IcosahedronGeometry(1.25,1),leafMats[Math.floor(Math.random()*leafMats.length)]);
+ l.position.y=2.55;l.scale.set(1,1.12,1);l.castShadow=true;l.receiveShadow=true;g.add(l);world.add(g);
+}
+function makeRoad(x,z,w,d){
+ box(world,x,.035,z,w,.08,d,road,false,true);
+ // subtle road edge lines
+ if(w>d){
+  box(world,x,.08,z-d*.43,w,.018,.12,white,false,false);
+  box(world,x,.08,z+d*.43,w,.018,.12,white,false,false);
+ }else{
+  box(world,x-w*.43,.08,z,.12,.018,d,white,false,false);
+  box(world,x+w*.43,.08,z,.12,.018,d,white,false,false);
+ }
+}
+function building(x,z,w,d,h,idx=0){
+ const g=new THREE.Group();g.position.set(x,0,z);world.add(g);
+ const body=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),buildingMats[idx%buildingMats.length]);body.position.y=h/2+.12;body.castShadow=true;body.receiveShadow=true;g.add(body);
+ // roof cap
+ const cap=new THREE.Mesh(new THREE.BoxGeometry(w+.16,.22,d+.16),idx%3===0?roof:buildingMats[(idx+2)%buildingMats.length]);cap.position.y=h+.23;cap.castShadow=true;g.add(cap);
+ const floors=Math.max(1,Math.floor(h/3.2));
+ for(let f=0;f<floors;f++){
+  for(let side=-1;side<=1;side++){
+   if(w>9){
+    const win=new THREE.Mesh(new THREE.BoxGeometry(1.35,1.05,.045),darkGlass);
+    win.position.set(side*w*.27,1.8+f*3.15,d/2+.026);g.add(win);
+   }
+  }
+ }
+ // entrance
+ const door=new THREE.Mesh(new THREE.BoxGeometry(1.2,2.2,.08),mat(0x594b3d));door.position.set(0,1.22,d/2+.05);g.add(door);
+ return g;
+}
+function lamp(x,z){
+ cylinder(world,x,0,z,.09,.09,4.4,roof,8);
+ const arm=box(world,x+.45,4.1,z,.9,.09,.09,roof,false);
+ const bulb=new THREE.Mesh(new THREE.SphereGeometry(.22,8,8),mat(0xffe6a3));bulb.position.set(x+.85,4.0,z);world.add(bulb);
+}
+function roadGrid(){
+ // city street grid
+ for(let x=-330;x<=330;x+=110)makeRoad(x,0,12,760);
+ for(let z=-330;z<=330;z+=110)makeRoad(0,z,760,12);
+ // side roads and blocks
+ for(let x=-275;x<=275;x+=110)for(let z=-275;z<=275;z+=110){
+  const w=24+Math.random()*13,d=24+Math.random()*13,h=10+Math.random()*32;
+  building(x,z,w,d,h,Math.floor(Math.random()*5));
+  if(Math.random()>.25)building(x+24,z+25,12,15,7+Math.random()*12,Math.floor(Math.random()*5));
+ }
+ for(let x=-350;x<=350;x+=55)for(let z=-350;z<=350;z+=55)if(Math.random()>.55)lamp(x,z);
+}
+roadGrid();
+
+// Ground and regions: city centre, rural west, coast east, mountain north.
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(1900,1900,1,1),grass);ground.rotation.x=-Math.PI/2;ground.position.y=-.08;ground.receiveShadow=true;world.add(ground);
+// countryside farms west
+for(let i=0;i<14;i++){
+ const x=-650+Math.random()*230,z=-550+Math.random()*1100;
+ const patch=new THREE.Mesh(new THREE.PlaneGeometry(48,65),field);patch.rotation.x=-Math.PI/2;patch.position.set(x,.015,z);world.add(patch);
+ for(let r=0;r<7;r++)box(world,x-19+r*6,.04,z, .45,.06,58,mat(0x71864a),false);
+ if(i%3===0)building(x+32,z,17,15,6,1);
+}
+for(let i=0;i<170;i++)tree(-520-Math.random()*300,-850+Math.random()*1700,.65+Math.random()*.65);
+// coast and sea to east
+const sea=new THREE.Mesh(new THREE.PlaneGeometry(620,1900),water);sea.rotation.x=-Math.PI/2;sea.position.set(790,-.18,0);world.add(sea);
+const beach=new THREE.Mesh(new THREE.PlaneGeometry(90,1900),sand);beach.rotation.x=-Math.PI/2;beach.position.set(470,-.02,0);world.add(beach);
+for(let i=0;i<22;i++){const x=510+Math.random()*210,z=-850+Math.random()*1700;tree(x,z,.7+Math.random()*.5);}
+for(let i=0;i<12;i++){building(380+Math.random()*65,-500+i*85,13+Math.random()*8,14,5+Math.random()*9,i);}
+// mountain ridge north
+for(let i=0;i<20;i++){
+ const x=-750+i*78,z=-720-Math.random()*80;
+ const h=95+Math.random()*170,r=55+Math.random()*65;
+ const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,7),i%3===0?rock:leafMats[i%leafMats.length]);m.position.set(x,h/2-2,z);m.rotation.y=Math.random();m.castShadow=true;world.add(m);
+}
+for(let i=0;i<130;i++)tree(-850+Math.random()*1500,-520-Math.random()*360,.75+Math.random()*.8);
+// a lake in the rural/mountain transition
+const lake=new THREE.Mesh(new THREE.CircleGeometry(92,48),water);lake.rotation.x=-Math.PI/2;lake.position.set(-470,-.025,-500);world.add(lake);
+for(let i=0;i<22;i++){let a=i/22*Math.PI*2;let r=100+Math.random()*15;const b=new THREE.Mesh(new THREE.DodecahedronGeometry(5+Math.random()*7,0),rock);b.position.set(-470+Math.cos(a)*r,2,-500+Math.sin(a)*r);b.castShadow=true;world.add(b);}
+
+// park in city
+const park=new THREE.Mesh(new THREE.PlaneGeometry(125,100),mat(0x6e9861));park.rotation.x=-Math.PI/2;park.position.set(0,.025,0);world.add(park);
+for(let i=0;i<28;i++)tree(-52+Math.random()*104,-42+Math.random()*84,.55+Math.random()*.3);
+const path=box(world,0,.06,0,8,.05,90,sidewalk,false);
+
+// Player capsule, visible avatar
+const player=new THREE.Group();scene.add(player);
+const body=new THREE.Mesh(new THREE.CapsuleGeometry(.55,.9,5,10),mat(0x345d70));body.position.y=1.05;body.castShadow=true;player.add(body);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.34,14,12),mat(0xe4c5a8));head.position.y=1.95;head.castShadow=true;player.add(head);
+const backpack=new THREE.Mesh(new THREE.BoxGeometry(.65,.72,.25),mat(0x9a7547));backpack.position.set(0,1.15,-.48);player.add(backpack);
+player.position.set(0,0,85);
+
+let yaw=0,pitch=.22,moveX=0,moveZ=0,dragging=false,lastX=0,lastY=0,clockHours=8.5;
+const keys={};
+addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();});
+addEventListener('keyup',e=>keys[e.code]=false);
+renderer.domElement.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId);});
+renderer.domElement.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.004;pitch=THREE.MathUtils.clamp(pitch+dy*.003,-.05,.8);});
+renderer.domElement.addEventListener('pointerup',()=>dragging=false);
+renderer.domElement.addEventListener('pointercancel',()=>dragging=false);
+const pad=document.querySelector('#mobilePad'),stick=document.querySelector('#stick');
+let padId=null,padOrigin={x:0,y:0};
+pad.addEventListener('pointerdown',e=>{padId=e.pointerId;pad.setPointerCapture(padId);const r=pad.getBoundingClientRect();padOrigin={x:r.left+r.width/2,y:r.top+r.height/2};updateStick(e);});
+pad.addEventListener('pointermove',e=>{if(e.pointerId===padId)updateStick(e);});
+function updateStick(e){let dx=e.clientX-padOrigin.x,dy=e.clientY-padOrigin.y,len=Math.hypot(dx,dy),max=42;if(len>max){dx=dx/len*max;dy=dy/len*max;}stick.style.transform=`translate(${dx}px,${dy}px)`;moveX=dx/max;moveZ=dy/max;}
+function endPad(){padId=null;stick.style.transform='translate(0,0)';moveX=moveZ=0;}
+pad.addEventListener('pointerup',endPad);pad.addEventListener('pointercancel',endPad);
+document.querySelector('#resetBtn').onclick=()=>{yaw=0;pitch=.22;showNotice('視点をリセットしました');};
+document.querySelector('#timeBtn').onclick=()=>{clockHours=(clockHours+3)%24;updateSky();showNotice('時間が進みました');};
+function showNotice(t){const n=document.querySelector('#notice');n.textContent=t;n.classList.add('show');clearTimeout(showNotice.t);showNotice.t=setTimeout(()=>n.classList.remove('show'),2100);}
+function updateSky(){
+ const t=clockHours/24,day=Math.max(0,Math.sin((t-.25)*Math.PI*2));
+ const c=new THREE.Color().setHSL(.55,.28,.14+day*.42);
+ scene.background.copy(c);scene.fog.color.copy(c);hemi.intensity=.45+day*1.65;sun.intensity=.25+day*2.25;
+ sun.color.setHSL(.11,.45,.75+day*.2);
+ document.querySelector('#clock').textContent=String(Math.floor(clockHours)).padStart(2,'0')+':'+String(Math.floor((clockHours%1)*60)).padStart(2,'0');
+}
+updateSky();
+const clock=new THREE.Clock();
+let jumpV=0,onGround=true;
+function zoneAt(x,z){
+ if(x>440)return ['海岸地域','海辺を自由に探索'];
+ if(z < -480)return ['山岳地域','森と湖を探索'];
+ if(x < -480)return ['田園地域','田畑と集落を探索'];
+ return ['中央都市','まちを歩こう'];
+}
+
+// Menu, local save and session flow
+const SAVE_KEY='free_world_save_v1';
+let gameStarted=false;
+let lastSaveAt=0;
+function readSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'null')}catch(e){return null}}
+function updateMenuButtons(){
+ const data=readSave();
+ const btn=document.querySelector('#continueBtn');
+ btn.disabled=!data;
+ btn.style.opacity=data?'1':'.38';
+ document.querySelector('#saveState').textContent=data?'SAVE DATA：保存済み':'SAVE DATA：未保存';
+}
+function saveGame(show=true){
+ const data={version:1,x:player.position.x,y:player.position.y,z:player.position.z,yaw,pitch,clockHours,updatedAt:new Date().toISOString()};
+ try{
+  localStorage.setItem(SAVE_KEY,JSON.stringify(data));
+  lastSaveAt=performance.now();
+  document.querySelector('#saveState').textContent='SAVE DATA：保存済み';
+  if(show)showNotice('この端末にセーブしました');
+  updateMenuButtons();
+  return true;
+ }catch(e){
+  if(show)showNotice('保存できませんでした。ブラウザ設定を確認してください');
+  return false;
+ }
+}
+function loadGame(){
+ const data=readSave();
+ if(!data)return false;
+ player.position.set(Number(data.x)||0,Number(data.y)||0,Number(data.z)||85);
+ yaw=Number(data.yaw)||0;pitch=Number(data.pitch)||.22;
+ clockHours=Number(data.clockHours)||8.5;updateSky();
+ return true;
+}
+function startGame(load=false){
+ if(load&&!loadGame())return;
+ if(!load){player.position.set(0,0,85);yaw=0;pitch=.22;clockHours=8.5;updateSky();saveGame(false);}
+ gameStarted=true;
+ document.querySelector('#mainMenu').classList.add('hidden');
+ document.querySelector('#gameMenuBtn').classList.add('visible');
+ showNotice(load?'セーブデータから再開しました':'自由地方へようこそ！');
+}
+function openMainMenu(){
+ gameStarted=false;
+ document.querySelector('#mainMenu').classList.remove('hidden');
+ document.querySelector('#gameMenuBtn').classList.remove('visible');
+ updateMenuButtons();
+}
+document.querySelector('#newGameBtn').onclick=()=>{
+ const data=readSave();
+ if(data && !confirm('現在のセーブデータを新しいゲームで上書きします。よろしいですか？'))return;
+ startGame(false);
+};
+document.querySelector('#continueBtn').onclick=()=>startGame(true);
+document.querySelector('#settingsBtn').onclick=()=>{
+ const data=readSave();
+ document.querySelector('#panelTitle').textContent='設定・セーブ情報';
+ document.querySelector('#panelText').textContent=data
+ ? 'セーブデータがあります。この端末のブラウザ内に保存されています。別の端末やブラウザには自動共有されません。'
+ : 'まだセーブデータはありません。ゲーム開始後、手動または自動で保存できます。';
+ document.querySelector('#panelSave').style.display='none';
+ document.querySelector('#menuPanel').classList.add('open');
+};
+document.querySelector('#panelClose').onclick=()=>document.querySelector('#menuPanel').classList.remove('open');
+document.querySelector('#panelSave').onclick=()=>{saveGame(true);document.querySelector('#menuPanel').classList.remove('open');};
+document.querySelector('#gameMenuBtn').onclick=()=>{
+ document.querySelector('#panelTitle').textContent='ゲームメニュー';
+ document.querySelector('#panelText').textContent='現在の進行状況を端末に保存できます。メニューに戻ってもセーブデータは残ります。';
+ document.querySelector('#panelSave').style.display='block';
+ document.querySelector('#menuPanel').classList.add('open');
+};
+addEventListener('keydown',e=>{if(e.code==='Escape'&&gameStarted){document.querySelector('#gameMenuBtn').click();}});
+updateMenuButtons();
+
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.04);
+ if(!gameStarted){renderer.render(scene,camera);return;}
+ let ix=moveX,iz=moveZ;
+ if(keys.KeyA||keys.ArrowLeft)ix-=1;if(keys.KeyD||keys.ArrowRight)ix+=1;
+ if(keys.KeyW||keys.ArrowUp)iz-=1;if(keys.KeyS||keys.ArrowDown)iz+=1;
+ const len=Math.hypot(ix,iz);if(len>1){ix/=len;iz/=len;}
+ const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
+ const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+ const direction=forward.multiplyScalar(-iz).add(right.multiplyScalar(ix));
+ const running=keys.ShiftLeft||keys.ShiftRight;
+ const speed=running?15:7.5;
+ player.position.addScaledVector(direction,speed*dt);
+ player.position.x=THREE.MathUtils.clamp(player.position.x,-900,900);
+ player.position.z=THREE.MathUtils.clamp(player.position.z,-900,900);
+ if(direction.lengthSq()>.001){player.rotation.y=Math.atan2(direction.x,direction.z);}
+ const moving=direction.lengthSq()>.001;
+ const walkCycle=performance.now()*.012;
+ body.position.y=1.05+(moving?Math.abs(Math.sin(walkCycle))*.12:Math.sin(performance.now()*.0018)*.018);
+ body.rotation.z=moving?Math.sin(walkCycle)*.045:0;
+ head.position.y=1.95+(moving?Math.abs(Math.sin(walkCycle))*.08:0);
+ if(keys.Space&&onGround){jumpV=7;onGround=false;}
+ player.position.y+=jumpV*dt;jumpV-=19*dt;if(player.position.y<0){player.position.y=0;jumpV=0;onGround=true;}
+ const target=new THREE.Vector3(player.position.x,player.position.y+2.2,player.position.z);
+ const dist=10;
+ const camOffset=new THREE.Vector3(Math.sin(yaw)*Math.cos(pitch)*dist, (2.2+Math.sin(pitch)*dist), Math.cos(yaw)*Math.cos(pitch)*dist);
+ camera.position.lerp(target.clone().add(camOffset),1-Math.pow(.001,dt));
+ camera.lookAt(target);
+ if(performance.now()-lastSaveAt>30000)saveGame(false);
+ const [zn,zs]=zoneAt(player.position.x,player.position.z);
+ document.querySelector('#zoneName').textContent=zn;document.querySelector('#zoneSub').textContent='自由地方 · '+zs;
+ document.querySelector('#position').textContent=Math.round(player.position.x)+' / '+Math.round(player.position.z);
+ // gentle water shimmer
+ sea.material.opacity=.86+Math.sin(performance.now()*.0007)*.035;
+ renderer.render(scene,camera);
+}
+animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));});
+showNotice('メニューから「新しく始める」を選んでください');
+</script>
+</body>
+</html>
