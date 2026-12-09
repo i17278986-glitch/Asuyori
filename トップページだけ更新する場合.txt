@@ -1,0 +1,2 @@
+GitHubリポジトリ直下の index.html を、このZIP内の index.html で置き換えてください。
+『灰色の証言』も掲載する場合は game/index.html もアップロードしてください。
