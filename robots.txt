@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://i17278986-glitch.github.io/Asuyori/sitemap.xml
