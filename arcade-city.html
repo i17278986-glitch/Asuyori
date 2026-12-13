@@ -1,20 +1,139 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#24483a"><meta name="description" content="ARCADE CITY。ゲームセンターを歩いてさまざまなゲームで遊ぶ、あすよりのゲーム試作品。"><title>ARCADE CITY｜あすよりプロジェクト</title><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">本文へ移動</a><header><div class="head"><a class="brand" href="index.html"><span class="mark">a.</span><span>あすより<small>ASUYORI PROJECT</small></span></a><nav class="links" aria-label="メインメニュー"><a href="index.html">ホーム</a><a href="about.html">あすよりについて</a><a href="apps.html" aria-current="page">アプリ・ゲーム</a><a href="safety.html">安全</a><a href="news.html">お知らせ</a><a href="contact.html">お問い合わせ</a><br><a href="admin.html">運営者ページ（管理者用）</a></nav><button class="menu-btn" aria-expanded="false">☰ メニュー</button></div><nav class="mobile-menu" aria-label="スマートフォンメニュー"><a href="index.html">ホーム</a><a href="about.html">あすよりについて</a><a href="apps.html">アプリ・ゲーム</a><a href="kodomo-kaigi.html">こども会議</a><a href="safety.html">安全</a><a href="news.html">お知らせ</a><a href="contact.html">お問い合わせ</a><br><a href="admin.html">運営者ページ（管理者用）</a></nav><div class="settings"><strong>表示設定</strong><button data-size="normal" aria-pressed="true">標準</button><button data-size="large" aria-pressed="false">大きめ</button><button data-size="xlarge" aria-pressed="false">特大</button><button id="contrast" aria-pressed="false">高コントラスト</button><button id="motion" aria-pressed="false">動きを減らす</button></div></header><main id="main">
-<div class="page-hero"><div class="container"><div class="breadcrumb"><a href="index.html">ホーム</a> ／ <a href="apps.html">アプリ・ゲーム</a> ／ ARCADE CITY</div><div class="kicker">PLAYABLE GAME PROTOTYPE</div><h1 style="font-size:clamp(2rem,4vw,3.3rem)">ARCADE CITY</h1><p>大型ゲームセンターを舞台に、フロアを歩きながらさまざまなゲーム筐体を見つけて遊ぶ、プレイヤー目線のゲーム試作品です。</p></div></div>
-<section><div class="container">
-<div class="notice" style="margin-bottom:18px"><strong>試作品を公開中</strong><br>現在のゲームデータに含まれる内容を体験できます。今後、開発状況に応じて内容を更新します。</div>
-<div class="cards" style="margin-bottom:22px">
-<article class="card"><h3>ゲームセンターを歩く</h3><p>フロア内を移動して、気になるゲーム筐体に近づきます。</p></article>
-<article class="card"><h3>複数のミニゲーム</h3><p>クレーン、メダル、レース、リズム、エアホッケー、ピンボール、もぐらたたきなどを収録。</p></article>
-<article class="card"><h3>記録を保存</h3><p>ゲーム内の記録は利用している端末のブラウザーに保存する仕様です。別の端末とは共有されません。</p></article>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111820"><title>ARCADE CITY — GAME CENTER</title>
+<style>
+:root{--ink:#e9edf0;--muted:#aeb9c1;--panel:#17232c;--line:#42515a;--amber:#e8b86b;--cyan:#80c9c8}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10171c;color:var(--ink);font-family:Arial,"Noto Sans JP",sans-serif}
+button{font:inherit;color:inherit;background:linear-gradient(#35434b,#202d35);border:1px solid #687983;border-radius:8px;padding:10px 14px;cursor:pointer;box-shadow:0 2px 0 #080d10}
+button:active{transform:translateY(2px);box-shadow:none}button:disabled{opacity:.35}
+#app{height:100dvh;display:flex;flex-direction:column;max-width:1400px;margin:auto;padding:8px;gap:7px}
+header{height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#18232a;border:1px solid #3b4b54;border-radius:9px}
+.brand{font-size:19px;letter-spacing:3px;font-weight:800;color:#d7e1e5}.brand small{font-size:9px;letter-spacing:2px;color:#a8b4ba;display:block;font-weight:500}
+.status{display:flex;gap:15px;font-size:13px;color:#cbd4d8}.status b{color:var(--amber)}
+#viewport{position:relative;flex:1;min-height:0;overflow:hidden;border:1px solid #42515a;border-radius:9px;background:#222d32}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+#topline{position:absolute;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;pointer-events:none}
+.tag{background:#111a20d9;border:1px solid #65757c;border-radius:5px;padding:6px 9px;font-size:11px;color:#dbe3e6}
+#prompt{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#10191eeF;border:1px solid #78878d;border-radius:7px;padding:10px 15px;text-align:center;font-size:13px;white-space:nowrap;max-width:92%;pointer-events:none}
+#reticle{position:absolute;left:50%;top:50%;width:10px;height:10px;border:1px solid #e7eeee;border-radius:50%;transform:translate(-50%,-50%);opacity:.7;pointer-events:none}
+#movePad{position:absolute;left:14px;bottom:65px;display:grid;grid-template-columns:42px 42px 42px;grid-template-rows:38px 38px;gap:4px}
+#movePad button{padding:0;background:#17242bc9;touch-action:none}.up{grid-column:2}.left{grid-column:1;grid-row:2}.down{grid-column:2;grid-row:2}.right{grid-column:3;grid-row:2}
+#lookPad{position:absolute;right:14px;bottom:68px;display:flex;gap:5px}#lookPad button{width:43px;height:43px;padding:0;background:#17242bc9;touch-action:none}
+#use{position:absolute;right:18px;bottom:18px;background:linear-gradient(#9a7748,#59452e);border-color:#d5b77f;min-width:112px}
+#bottom{display:flex;justify-content:space-between;gap:8px;align-items:center;flex:none}
+#bottom .note{font-size:11px;color:#9eabb1}#bottom button{font-size:12px;padding:8px 12px}
+.overlay{position:absolute;inset:0;background:#080e12eF;display:flex;align-items:center;justify-content:center;padding:14px;z-index:10}
+.card{width:min(680px,100%);max-height:95%;overflow:auto;background:linear-gradient(145deg,#26343c,#141e25);border:1px solid #687981;border-radius:12px;padding:20px;box-shadow:0 20px 70px #000b}
+.card h2{margin:0 0 8px;font-size:22px;letter-spacing:1px;color:#e6c28a}.sub{font-size:12px;color:#aebbc1;line-height:1.6}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1;min-width:110px}
+.game{background:#0e171c;border:1px solid #46565e;border-radius:9px;padding:14px;margin:12px 0;text-align:center;min-height:190px}
+.game button{margin:4px}.score{font-size:27px;color:#e8c27f;font-weight:800;margin:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.grid3 button{min-height:58px;font-size:25px}
+.hidden{display:none!important}
+#toast{position:absolute;top:60px;left:50%;transform:translateX(-50%);background:#19272d;border:1px solid #c8aa76;border-radius:6px;padding:8px 13px;z-index:20;opacity:0;transition:.2s;pointer-events:none;font-size:12px}
+@media(max-width:650px){#app{padding:4px;gap:4px}header{height:45px;padding:0 8px}.brand{font-size:15px}.status{gap:7px;font-size:11px}#bottom .note{display:none}#movePad{left:7px;bottom:62px;transform:scale(.9);transform-origin:bottom left}#lookPad{right:7px;bottom:65px}#use{right:10px;bottom:12px;padding:9px}#prompt{bottom:14px;font-size:11px}.card{padding:14px}}
+</style></head>
+<body><div id="app">
+<header><div class="brand">ARCADE CITY <small>ENTERTAINMENT COMPLEX</small></div><div class="status"><span>COIN <b id="coins">0</b></span><span>BEST <b id="best">0</b></span><span>ACH <b id="ach">0</b></span></div></header>
+<div id="viewport"><canvas id="view"></canvas>
+<div id="topline"><span class="tag" id="floorLabel">1F / MAIN FLOOR</span><span class="tag">WASD 移動 ・ マウス/←→ 視点</span></div><div id="reticle"></div>
+<div id="prompt">フロアを歩いて筐体に近づこう</div>
+<div id="movePad"><button class="up" data-move="forward">▲</button><button class="left" data-move="left">◀</button><button class="down" data-move="back">▼</button><button class="right" data-move="right">▶</button></div>
+<div id="lookPad"><button data-look="-1">↶</button><button data-look="1">↷</button></div>
+<button id="use">E / 遊ぶ</button><div id="toast"></div>
+<div id="overlay" class="overlay"><div class="card"><h2>ARCADE CITY</h2><p>GAME CENTER · 1F MAIN FLOOR</p><p class="sub">落ち着いた照明とネオンが広がる大型ゲームセンター。フロアを歩き、気になる筐体の前で遊んでみよう。全ゲーム無料・プレイ回数無制限。</p><div class="game"><div class="score">WELCOME</div><p>クレーン / メダル / レース / リズム / エアホッケー / ピンボール / もぐらたたき</p></div><p class="sub">PC：WASDまたは矢印キーで移動、マウスドラッグまたは左右キーで視点変更、Eで遊ぶ。<br>スマホ：左のパッドで移動、右の矢印で視点変更。</p><div class="actions"><button id="enter">フロアに入る</button><button id="sound">SOUND : ON</button></div></div></div>
 </div>
-<div class="game-launch" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 12px">
-<div><h2 style="margin:0">ゲームをプレイ</h2><p class="muted" style="margin:5px 0 0">スマートフォン・PCに対応した画面で遊べます。</p></div>
-<a class="btn primary" href="arcade-city/index.html" target="_blank" rel="noopener">別画面で開く ↗</a>
+<div id="bottom"><span class="note">ARCADE CITY / LOCAL SAVE</span><div class="actions" style="margin:0"><button id="collection">景品</button><button id="records">記録・実績</button><button id="reset">データ初期化</button></div></div>
 </div>
-<div class="arcade-frame-wrap" style="border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#10171c;box-shadow:0 12px 35px #13251b18">
-<iframe src="arcade-city/index.html" title="ARCADE CITY ゲーム本体" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:min(78vh,820px);min-height:650px;border:0;background:#10171c"></iframe>
-</div>
-<p class="muted" style="font-size:.9rem;margin-top:12px">操作：PCはWASDまたは矢印キーで移動、マウスドラッグまたは左右キーで視点変更、Eキーで遊びます。スマートフォンは画面内の移動パッドと視点ボタンを使います。</p>
-<div class="notice">※このページは試作品の紹介・起動ページです。プレイ中の記録は端末内に保存されます。ブラウザーのデータを消去すると、記録も消える場合があります。</div>
-<div class="actions" style="justify-content:center;margin-top:22px"><a class="btn secondary" href="apps.html">アプリ・ゲーム一覧へ</a><a class="btn secondary" href="index.html">ホームへ戻る</a></div>
-</div></section></main><footer><div class="container footrow"><div><strong style="font-size:1.35rem;letter-spacing:.12em">あすより</strong><div>明日へ、あなたと。</div><p class="small">一人ひとりの声が、明日を変える。</p></div><div><a href="about.html">あすよりについて</a><br><a href="apps.html">アプリ・ゲーム</a><br><a href="kodomo-kaigi.html">こども会議</a><br><a href="safety.html">安全への取り組み</a><br><a href="news.html">お知らせ</a><br><a href="contact.html">お問い合わせ</a><br><a href="admin.html">運営者ページ（管理者用）</a></div><div class="small">© あすよりプロジェクト<br>掲載内容は活動の進捗に応じて更新します。</div></div></footer><nav class="bottom" aria-label="下部メニュー"><a href="index.html"><span>⌂</span>ホーム</a><a href="about.html"><span>♡</span>あすより</a><a href="apps.html"><span>✦</span>アプリ</a><a href="news.html"><span>▤</span>お知らせ</a></nav><script src="script.js"></script></body></html>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d');
+const machineDefs=[
+['claw','クレーンゲーム','CLAW CRANE','🧸','#a86c78',-5.1,5.4],
+['mole','もぐらたたき','WHACK-A-MOLE','🔨','#628b83',-1.8,5.8],
+['medal','メダルゲーム','MEDAL CORNER','🪙','#a58b58',1.8,5.8],
+['race','レースゲーム','RACING','🏎️','#647e9e',5.1,5.4],
+['rhythm','リズムゲーム','MUSIC STAGE','♫','#82709a',-5.1,10.3],
+['hockey','エアホッケー','AIR HOCKEY','🏒','#668c9a',0,11.4],
+['pinball','ピンボール','PINBALL','🎯','#a17b59',5.1,10.3]
+].map(a=>({id:a[0],name:a[1],sub:a[2],emoji:a[3],color:a[4],x:a[5],z:a[6]}));
+let saveData=readSave(),player={x:0,z:0,yaw:0},keys={},held={},sound=true,ac=null,near=null,gameActive=false,raf=0,toastTimer;
+function readSave(){try{return Object.assign({coins:0,best:{},plays:0,ach:[],prizes:[],total:0},JSON.parse(localStorage.getItem('arcadeCitySaveV2')||'{}'))}catch{return {coins:0,best:{},plays:0,ach:[],prizes:[],total:0}}}
+function persist(){localStorage.setItem('arcadeCitySaveV2',JSON.stringify(saveData));updateStats()}
+function updateStats(){$('coins').textContent=saveData.coins;$('best').textContent=Math.max(0,...Object.values(saveData.best));$('ach').textContent=saveData.ach.length}
+function beep(f=440,d=.08,type='sine',vol=.025){if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();let o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=vol;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.stop(ac.currentTime+d)}catch{}}
+function music(){if(!sound)return;[196,247,294,247].forEach((f,i)=>setTimeout(()=>beep(f,.38,'triangle',.009),i*430))}
+function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.opacity=0,1800)}
+function resize(){let r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0)}window.addEventListener('resize',resize);resize();
+function project(x,y,z,w,h){let dx=x-player.x,dz=z-player.z,c=Math.cos(player.yaw),s=Math.sin(player.yaw);let rx=dx*c-dz*s,rz=dx*s+dz*c;if(rz<.18)return null;let focal=w*.86,scale=focal/rz;return {x:w/2+rx*scale,y:h*.48+(1.15-y)*scale,scale,depth:rz}}
+function poly(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fill()}
+function drawMachine(m,w,h){let p=project(m.x,0,m.z,w,h);if(!p||p.depth>20)return;let sc=p.scale,ww=1.12*sc,hh=1.9*sc,x=p.x,y=p.y;ctx.save();ctx.globalAlpha=Math.max(.25,Math.min(1,1-p.depth/28));
+ctx.fillStyle='#0b1013';ctx.fillRect(x-ww*.56,y-hh*.08,ww*1.12,hh*.18);
+ctx.fillStyle='#303a40';ctx.fillRect(x-ww/2,y-hh,ww,hh);
+ctx.fillStyle=m.color;ctx.fillRect(x-ww*.47,y-hh*.96,ww*.94,hh*.18);
+ctx.fillStyle='#10181d';ctx.fillRect(x-ww*.39,y-hh*.73,ww*.78,hh*.48);
+ctx.strokeStyle='#85949a';ctx.lineWidth=Math.max(1,sc*.012);ctx.strokeRect(x-ww*.39,y-hh*.73,ww*.78,hh*.48);
+ctx.font=`${Math.max(9,sc*.32)}px Arial`;ctx.textAlign='center';ctx.fillStyle='#f0f3f4';ctx.fillText(m.emoji,x,y-hh*.44);
+ctx.fillStyle='#d2d9dc';ctx.font=`bold ${Math.max(7,sc*.105)}px Arial`;ctx.fillText(m.sub,x,y-hh*.13);
+ctx.fillStyle='#10171b';ctx.fillRect(x-ww*.28,y-hh*.03,ww*.56,hh*.12);
+ctx.fillStyle='#b5c0c4';ctx.fillRect(x-ww*.08,y-hh*.01,ww*.16,hh*.025);
+if(near===m){ctx.strokeStyle='#e6c28a';ctx.lineWidth=2;ctx.strokeRect(x-ww*.58,y-hh*1.04,ww*1.16,hh*1.13)}
+ctx.restore()}
+function render(){let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+let sky=ctx.createLinearGradient(0,0,0,h*.55);sky.addColorStop(0,'#29343a');sky.addColorStop(1,'#596064');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h*.56);
+let horizon=h*.49;ctx.fillStyle='#202a2f';ctx.fillRect(0,horizon,w,h-horizon);
+let fov=w*.86; // perspective floor grid
+ctx.strokeStyle='#38444a';ctx.lineWidth=1;
+for(let z=1;z<25;z+=1.6){let a=project(-20,0,z,w,h),b=project(20,0,z,w,h);if(a&&b){ctx.globalAlpha=.12+z/100;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+for(let x=-20;x<=20;x+=1.6){let a=project(x,0,.5,w,h),b=project(x,0,26,w,h);if(a&&b){ctx.globalAlpha=.12;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}ctx.globalAlpha=1;
+ // ceiling beams and side walls
+ctx.fillStyle='#313b40';ctx.fillRect(0,0,w,Math.max(10,h*.07));ctx.fillStyle='#8e7d62';ctx.fillRect(w*.2,h*.055,w*.6,Math.max(2,h*.004));
+for(let i=0;i<5;i++){let xx=w*(.12+i*.19);ctx.fillStyle='#d2c49c';ctx.globalAlpha=.24;ctx.fillRect(xx,h*.04,w*.07,3);ctx.globalAlpha=1}
+let sorted=[...machineDefs].sort((a,b)=>b.z-a.z);sorted.forEach(m=>drawMachine(m,w,h));
+ // perspective back wall sign
+ctx.fillStyle='#151f25';ctx.fillRect(w*.32,h*.12,w*.36,h*.075);ctx.strokeStyle='#9b8866';ctx.strokeRect(w*.32,h*.12,w*.36,h*.075);ctx.textAlign='center';ctx.fillStyle='#e4d3b2';ctx.font=`bold ${Math.max(12,w*.022)}px Arial`;ctx.fillText('ARCADE CITY',w/2,h*.17);
+ // player HUD vignette
+let vg=ctx.createRadialGradient(w/2,h*.52,h*.1,w/2,h*.52,Math.max(w,h)*.75);vg.addColorStop(.55,'#0000');vg.addColorStop(1,'#05090c88');ctx.fillStyle=vg;ctx.fillRect(0,0,w,h);
+}
+function nearestMachine(){let best=null,dist=999;for(let m of machineDefs){let dx=m.x-player.x,dz=m.z-player.z,d=Math.hypot(dx,dz),angle=Math.atan2(dx,dz)-player.yaw;angle=Math.atan2(Math.sin(angle),Math.cos(angle));if(d<3.2&&Math.abs(angle)<.62&&d<dist){best=m;dist=d}}return best}
+function loop(){if(!gameActive)return;let speed=held.run?3.2:2.2,dx=0,dz=0;if(keys.w||keys.ArrowUp||held.forward){dx+=Math.sin(player.yaw);dz+=Math.cos(player.yaw)}if(keys.s||keys.ArrowDown||held.back){dx-=Math.sin(player.yaw);dz-=Math.cos(player.yaw)}if(keys.a||held.left){dx+=Math.sin(player.yaw-Math.PI/2);dz+=Math.cos(player.yaw-Math.PI/2)}if(keys.d||held.right){dx+=Math.sin(player.yaw+Math.PI/2);dz+=Math.cos(player.yaw+Math.PI/2)}let l=Math.hypot(dx,dz);if(l){dx=dx/l*speed/60;dz=dz/l*speed/60;let nx=player.x+dx,nz=player.z+dz;if(Math.abs(nx)<8.5&&nz>-.7&&nz<14.3){player.x=nx;player.z=nz}}
+if(keys.ArrowLeft)player.yaw-=.035;if(keys.ArrowRight)player.yaw+=.035;
+near=nearestMachine();$('prompt').textContent=near?`${near.name}  —  Eキー / 「遊ぶ」でプレイ`:'筐体の正面に近づくとプレイできます';$('use').disabled=!near;render();raf=requestAnimationFrame(loop)}
+function enterFloor(){ $('overlay').classList.add('hidden');gameActive=true;music();loop()}
+function showModal(title,content,buttons){gameActive=false;cancelAnimationFrame(raf);$('overlay').classList.remove('hidden');$('overlay').innerHTML=`<div class="card"><h2>${title}</h2>${content}<div class="actions" id="actions"></div></div>`;let a=$('actions');buttons.forEach(x=>{let b=document.createElement('button');b.textContent=x[0];b.onclick=x[1];a.append(b)})}
+function returnFloor(){ $('overlay').classList.add('hidden');gameActive=true;loop()}
+function award(id,score,detail){let m=machineDefs.find(x=>x.id===id);saveData.plays++;saveData.total+=score;saveData.best[id]=Math.max(saveData.best[id]||0,score);let coins=Math.max(2,Math.floor(score/10));saveData.coins+=coins;
+if(saveData.plays===1)unlock('はじめてのプレイ');if(saveData.plays>=10)unlock('常連プレイヤー');if(Object.keys(saveData.best).length===7)unlock('全機種プレイ');if(score>=150)unlock('ハイスコア');persist();beep(720,.16,'triangle');let area=$('gameArea');area.innerHTML=`<div class="score">${score.toLocaleString()} POINT</div><p>${detail}</p><p>🪙 ${coins}コイン獲得</p><p class="sub">自己ベスト：${saveData.best[id]}</p>`;setActions([['もう一度',()=>startGame(id)],['フロアに戻る',returnFloor]])}
+function unlock(s){if(!saveData.ach.includes(s)){saveData.ach.push(s);toast('実績解除：'+s)}}
+function setActions(items){let a=$('actions');a.innerHTML='';items.forEach(x=>{let b=document.createElement('button');b.textContent=x[0];b.onclick=x[1];a.append(b)})}
+function startGame(id){let m=machineDefs.find(x=>x.id===id);if(!m)return;showModal(m.name,`<p class="sub">${m.sub} / PLAY FEE : FREE</p><div class="game" id="gameArea"><div class="score">${m.emoji}</div><p>${gameDescription(id)}</p></div>`,[['ゲームスタート',()=>runGame(id)],['フロアに戻る',returnFloor]])}
+function gameDescription(id){return ({claw:'アームを左右に動かし、景品の真上でボタンを押そう。',mole:'光ったモグラをタップ。30秒間で何点取れる？',medal:'投入ボタンでメダルを落とし、払い出しを狙おう。',race:'左右にレーン移動して障害物を避け、距離を伸ばそう。',rhythm:'判定ラインに来たタイミングでタップ。',hockey:'左右に打ち分けてCPUより先に3点取ろう。',pinball:'左右のフリッパーでボールを弾き、3球で高得点を狙おう。'})[id]}
+let timer=null;
+function runGame(id){let area=$('gameArea');area.innerHTML='';let score=0;let status=document.createElement('div');status.className='score';area.append(status);
+function button(t,fn){let b=document.createElement('button');b.textContent=t;b.onclick=fn;area.append(b);return b}
+function finish(s,txt){clearInterval(timer);timer=null;award(id,Math.max(0,Math.floor(s)),txt)}
+if(id==='claw'){let pos=0,dir=1,stopped=false;status.textContent='アーム移動中';let bar=document.createElement('div');bar.style.cssText='height:28px;border-radius:5px;margin:28px 4px;background:linear-gradient(90deg,#9b5557 0 28%,#6b9b79 28% 43%,#9b5557 43% 100%);position:relative';area.append(bar);let marker=document.createElement('div');marker.style.cssText='position:absolute;top:-8px;width:4px;height:44px;background:#fff';bar.append(marker);let b=button('アームを止める',()=>{if(stopped)return;stopped=true;clearInterval(timer);let points=Math.max(0,220-Math.abs(pos-35)*5);finish(points,points>150?'大きな景品をつかんだ！':points>80?'景品に触れた！':'アームが届かなかった…')});timer=setInterval(()=>{pos+=dir*2.8;if(pos>100||pos<0)dir*=-1;marker.style.left=pos+'%'},35)}
+if(id==='mole'){let left=30,active=-1,holes=[];status.textContent='30秒　0 POINT';let grid=document.createElement('div');grid.className='grid3';area.append(grid);for(let i=0;i<9;i++){let b=document.createElement('button');b.textContent='・';b.onclick=()=>{if(i===active){score+=10;status.textContent=`${left}秒　${score} POINT`;b.textContent='✦';active=-1;beep(600,.05)}};holes.push(b);grid.append(b)}function pop(){holes.forEach(b=>b.textContent='・');active=Math.floor(Math.random()*9);holes[active].textContent='🐹'}pop();timer=setInterval(()=>{left--;if(left<=0)finish(score,'プレイ終了');else{pop();status.textContent=`${left}秒　${score} POINT`}},850)}
+if(id==='medal'){let medals=0,bonus=0;status.textContent='投入メダル 0';let visual=document.createElement('div');visual.className='score';visual.textContent='🪙';area.append(visual);button('メダルを投入',()=>{let n=Math.random();if(n<.12){medals+=5;bonus+=1;visual.textContent='🎉 JACKPOT'}else if(n<.48){medals+=2;visual.textContent='🪙🪙'}else{medals++;visual.textContent='🪙'}status.textContent=`獲得メダル ${medals}`;beep(450+medals*12,.07)});button('払い出し・終了',()=>finish(medals*14+bonus*50,bonus?'JACKPOT！ボーナス獲得！':`獲得メダル ${medals}枚`))}
+if(id==='race'){let lane=1,dist=0,ob=[0,1,2].map(()=>({lane:Math.floor(Math.random()*3),y:Math.random()*-80}));status.textContent='DISTANCE 0 m';let road=document.createElement('div');road.className='score';road.textContent='🏎️';area.append(road);button('← 左',()=>lane=Math.max(0,lane-1));button('右 →',()=>lane=Math.min(2,lane+1));timer=setInterval(()=>{dist+=4;ob.forEach(o=>o.y+=5);let hit=ob.find(o=>o.lane===lane&&o.y>75&&o.y<100);ob=ob.map(o=>o.y>120?{lane:Math.floor(Math.random()*3),y:0}:o);road.textContent=['🚧　🏎️　　','　🚧　🏎️　','🏎️　　🚧'][lane];status.textContent=`DISTANCE ${dist} m`;if(hit)finish(dist,'障害物に接触');else if(dist>=400)finish(dist+100,'FINISH！完走！')},160)}
+if(id==='rhythm'){let left=20,taps=0;status.textContent='20 SEC / 0 COMBO';let note=document.createElement('div');note.className='score';note.textContent='♪';area.append(note);button('♪ TAP ♪',()=>{let good=Math.random()>.22;score+=good?15:5;taps++;note.textContent=good?'PERFECT':'GOOD';status.textContent=`${left} SEC / ${score} POINT`;beep(good?660:390,.07)});timer=setInterval(()=>{left--;if(left<=0)finish(score,`プレイ回数 ${taps} 回`);else status.textContent=`${left} SEC / ${score} POINT`},1000)}
+if(id==='hockey'){let you=0,cpu=0;status.textContent='YOU 0 — 0 CPU';let puck=document.createElement('div');puck.className='score';puck.textContent='🏒';area.append(puck);function hit(side){if(Math.random()<.53){you++;puck.textContent='GOAL!'}else{cpu++;puck.textContent='CPU SAVE'}status.textContent=`YOU ${you} — ${cpu} CPU`;beep(you>cpu?650:240,.1);if(you>=3||cpu>=3)finish(you>=3?180:you*35, you>=3?'WIN！ナイスプレー！':'試合終了。次は勝とう！')}button('左へ打つ',()=>hit(-1));button('右へ打つ',()=>hit(1))}
+if(id==='pinball'){let balls=3;status.textContent='BALL 3 / 0 POINT';let ball=document.createElement('div');ball.className='score';ball.textContent='●';area.append(ball);function flip(side){let gain=10+Math.floor(Math.random()*35);score+=gain;if(Math.random()<.24)balls--;ball.textContent=side<0?'↖':'↗';status.textContent=`BALL ${balls} / ${score} POINT`;beep(380+gain*8,.07);if(balls<=0)finish(score,'3球終了！')}button('左フリッパー',()=>flip(-1));button('右フリッパー',()=>flip(1))}
+}
+function records(){let lines=machineDefs.map(m=>`${m.emoji} ${m.name}：${saveData.best[m.id]||0}点`).join('<br>');showModal('プレイ記録',`<div class="game">${lines}<hr><p>プレイ回数：${saveData.plays}</p><p>総獲得スコア：${saveData.total}</p><p>実績：${saveData.ach.join(' / ')||'まだありません'}</p></div>`,[['フロアへ戻る',returnFloor]])}
+function collection(){showModal('景品コレクション',`<div class="game">${saveData.prizes.length?saveData.prizes.map(p=>'🎁 '+p).join('<br>'):'景品はまだありません。クレーンゲームで挑戦しよう。'}</div><p>所持コイン：${saveData.coins}</p>`,[['フロアへ戻る',returnFloor]])}
+$('enter').onclick=enterFloor;$('sound').onclick=()=>{sound=!sound;$('sound').textContent='SOUND : '+(sound?'ON':'OFF');if(sound)music()};
+$('use').onclick=()=>{if(near)startGame(near.id)};
+$('records').onclick=records;$('collection').onclick=collection;
+$('reset').onclick=()=>showModal('データ初期化',`<p>スコア・コイン・実績などの保存データを消去します。よろしいですか？</p>`,[['初期化する',()=>{localStorage.removeItem('arcadeCitySaveV2');saveData=readSave();persist();returnFloor()}],['キャンセル',returnFloor]]);
+window.addEventListener('keydown',e=>{keys[e.key]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if((e.key==='e'||e.key==='E')&&near&&gameActive)startGame(near.id)});window.addEventListener('keyup',e=>keys[e.key]=false);
+document.querySelectorAll('[data-move]').forEach(b=>{let k=b.dataset.move;b.addEventListener('pointerdown',e=>{e.preventDefault();held[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>held[k]=false))});
+document.querySelectorAll('[data-look]').forEach(b=>{let dir=Number(b.dataset.look);b.addEventListener('pointerdown',e=>{e.preventDefault();held.look=dir});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>held.look=0))});
+let drag=null;canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(drag&&gameActive){player.yaw+=(e.clientX-drag.x)*.006;drag.x=e.clientX;drag.y=e.clientY}});canvas.addEventListener('pointerup',()=>drag=null);
+const oldLoop=loop; // add touch look movement to animation via lightweight interval
+setInterval(()=>{if(gameActive&&held.look)player.yaw+=held.look*.035},16);
+updateStats();render();
+})();
+</script></body></html>
