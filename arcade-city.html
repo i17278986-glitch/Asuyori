@@ -14,7 +14,9 @@ header{height:52px;flex:none;display:flex;align-items:center;justify-content:spa
 .status{display:flex;gap:15px;font-size:13px;color:#cbd4d8}.status b{color:var(--amber)}
 #viewport{position:relative;flex:1;min-height:0;overflow:hidden;border:1px solid #42515a;border-radius:9px;background:#222d32}
 canvas{width:100%;height:100%;display:block;touch-action:none}
-#topline{position:absolute;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;pointer-events:none}
+#topline{position:absolute;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+#floorNav{display:flex;gap:4px;pointer-events:auto;flex-wrap:wrap;justify-content:flex-end;max-width:65%}#floorNav button{font-size:10px;padding:5px 7px;background:#111a20e8}#floorNav button.active{border-color:#e8c27f;color:#ffe0a4;background:#3b3022}
+@media(max-width:650px){#floorNav{max-width:70%;gap:3px}#floorNav button{font-size:9px;padding:4px 5px}}
 .tag{background:#111a20d9;border:1px solid #65757c;border-radius:5px;padding:6px 9px;font-size:11px;color:#dbe3e6}
 #prompt{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:#10191eeF;border:1px solid #78878d;border-radius:7px;padding:10px 15px;text-align:center;font-size:13px;white-space:nowrap;max-width:92%;pointer-events:none}
 #reticle{position:absolute;left:50%;top:50%;width:10px;height:10px;border:1px solid #e7eeee;border-radius:50%;transform:translate(-50%,-50%);opacity:.7;pointer-events:none}
@@ -38,27 +40,37 @@ canvas{width:100%;height:100%;display:block;touch-action:none}
 <body><div id="app">
 <header><div class="brand">ARCADE CITY <small>ENTERTAINMENT COMPLEX</small></div><div class="status"><span>COIN <b id="coins">0</b></span><span>BEST <b id="best">0</b></span><span>ACH <b id="ach">0</b></span></div></header>
 <div id="viewport"><canvas id="view"></canvas>
-<div id="topline"><span class="tag" id="floorLabel">1F / MAIN FLOOR</span><span class="tag">WASD 移動 ・ マウス/←→ 視点</span></div><div id="reticle"></div>
+<div id="topline"><span class="tag" id="floorLabel">1F / MAIN FLOOR</span><div id="floorNav" aria-label="フロア移動"></div><span class="tag" style="display:none">WASD 移動</span></div><div id="reticle"></div>
 <div id="prompt">フロアを歩いて筐体に近づこう</div>
 <div id="movePad"><button class="up" data-move="forward">▲</button><button class="left" data-move="left">◀</button><button class="down" data-move="back">▼</button><button class="right" data-move="right">▶</button></div>
 <div id="lookPad"><button data-look="-1">↶</button><button data-look="1">↷</button></div>
 <button id="use">E / 遊ぶ</button><div id="toast"></div>
-<div id="overlay" class="overlay"><div class="card"><h2>ARCADE CITY</h2><p>GAME CENTER · 1F MAIN FLOOR</p><p class="sub">落ち着いた照明とネオンが広がる大型ゲームセンター。フロアを歩き、気になる筐体の前で遊んでみよう。全ゲーム無料・プレイ回数無制限。</p><div class="game"><div class="score">WELCOME</div><p>クレーン / メダル / レース / リズム / エアホッケー / ピンボール / もぐらたたき</p></div><p class="sub">PC：WASDまたは矢印キーで移動、マウスドラッグまたは左右キーで視点変更、Eで遊ぶ。<br>スマホ：左のパッドで移動、右の矢印で視点変更。</p><div class="actions"><button id="enter">フロアに入る</button><button id="sound">SOUND : ON</button></div></div></div>
+<div id="overlay" class="overlay"><div class="card"><h2>ARCADE CITY</h2><p>GAME CENTER · 1F MAIN FLOOR</p><p class="sub">6つのフロアを移動しながら、8種類のミニゲームに挑戦できるゲームセンター。フロアを歩き、気になる筐体の前で遊んでみよう。ゲームは無料・プレイ回数無制限。</p><div class="game"><div class="score">WELCOME</div><p>クレーン / メダル / レース / リズム / エアホッケー / ピンボール / もぐらたたき / パズル</p></div><p class="sub">PC：WASDまたは矢印キーで移動、マウスドラッグまたは左右キーで視点変更、Eで遊ぶ。<br>スマホ：左のパッドで移動、右の矢印で視点変更。</p><div class="actions"><button id="enter">フロアに入る</button><button id="sound">SOUND : ON</button></div></div></div>
 </div>
 <div id="bottom"><span class="note">ARCADE CITY / LOCAL SAVE</span><div class="actions" style="margin:0"><button id="collection">景品</button><button id="records">記録・実績</button><button id="reset">データ初期化</button></div></div>
 </div>
 <script>
 (()=>{
 const $=id=>document.getElementById(id),canvas=$('view'),ctx=canvas.getContext('2d');
-const machineDefs=[
-['claw','クレーンゲーム','CLAW CRANE','🧸','#a86c78',-5.1,5.4],
+const baseMachineDefs=[
+['claw','クレーンゲーム','CLAW CRANE','🧸','#a86c78',-5.4,5.4],
 ['mole','もぐらたたき','WHACK-A-MOLE','🔨','#628b83',-1.8,5.8],
 ['medal','メダルゲーム','MEDAL CORNER','🪙','#a58b58',1.8,5.8],
-['race','レースゲーム','RACING','🏎️','#647e9e',5.1,5.4],
-['rhythm','リズムゲーム','MUSIC STAGE','♫','#82709a',-5.1,10.3],
-['hockey','エアホッケー','AIR HOCKEY','🏒','#668c9a',0,11.4],
-['pinball','ピンボール','PINBALL','🎯','#a17b59',5.1,10.3]
+['race','レースゲーム','RACING','🏎️','#647e9e',5.4,5.4],
+['rhythm','リズムゲーム','MUSIC STAGE','♫','#82709a',-5.4,10.3],
+['hockey','エアホッケー','AIR HOCKEY','🏒','#668c9a',-1.8,11.4],
+['pinball','ピンボール','PINBALL','🎯','#a17b59',1.8,10.3],
+['puzzle','パズルチャレンジ','PUZZLE LAB','🧩','#6b83a8',5.4,10.3]
 ].map(a=>({id:a[0],name:a[1],sub:a[2],emoji:a[3],color:a[4],x:a[5],z:a[6]}));
+const floorDefs=[
+{name:'1F / MAIN FLOOR',short:'1F',color:'#596064',ids:['claw','mole','medal','race']},
+{name:'2F / PRIZE & MEDAL',short:'2F',color:'#62545e',ids:['claw','medal','mole','pinball']},
+{name:'3F / RHYTHM STAGE',short:'3F',color:'#594b67',ids:['rhythm','pinball','puzzle','mole']},
+{name:'4F / ACTION ZONE',short:'4F',color:'#665340',ids:['race','pinball','hockey','puzzle']},
+{name:'5F / SPORTS PARK',short:'5F',color:'#435f52',ids:['hockey','race','rhythm','puzzle']},
+{name:'6F / SPECIAL ARENA',short:'6F',color:'#565b70',ids:['claw','medal','race','rhythm','hockey','pinball','puzzle','mole']}
+];
+let floorIndex=0,machineDefs=baseMachineDefs.filter(m=>floorDefs[0].ids.includes(m.id));
 let saveData=readSave(),player={x:0,z:0,yaw:0},keys={},held={},sound=true,ac=null,near=null,gameActive=false,raf=0,toastTimer;
 function readSave(){try{return Object.assign({coins:0,best:{},plays:0,ach:[],prizes:[],total:0},JSON.parse(localStorage.getItem('arcadeCitySaveV2')||'{}'))}catch{return {coins:0,best:{},plays:0,ach:[],prizes:[],total:0}}}
 function persist(){localStorage.setItem('arcadeCitySaveV2',JSON.stringify(saveData));updateStats()}
@@ -67,6 +79,8 @@ function beep(f=440,d=.08,type='sine',vol=.025){if(!sound)return;try{ac=ac||new(
 function music(){if(!sound)return;[196,247,294,247].forEach((f,i)=>setTimeout(()=>beep(f,.38,'triangle',.009),i*430))}
 function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.opacity=0,1800)}
 function resize(){let r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0)}window.addEventListener('resize',resize);resize();
+function setFloor(n){floorIndex=Math.max(0,Math.min(floorDefs.length-1,n));const f=floorDefs[floorIndex];machineDefs=baseMachineDefs.filter(m=>f.ids.includes(m.id));player.x=0;player.z=0;player.yaw=0;$('floorLabel').textContent=f.name;document.querySelectorAll('#floorNav button').forEach((b,i)=>b.classList.toggle('active',i===floorIndex));near=null;render();if(gameActive)toast(f.short+'へ移動しました');}
+$('floorNav').innerHTML=floorDefs.map((f,i)=>`<button type="button" data-floor="${i}">${f.short}</button>`).join('');document.querySelectorAll('#floorNav button').forEach(b=>b.addEventListener('click',()=>setFloor(Number(b.dataset.floor))));
 function project(x,y,z,w,h){let dx=x-player.x,dz=z-player.z,c=Math.cos(player.yaw),s=Math.sin(player.yaw);let rx=dx*c-dz*s,rz=dx*s+dz*c;if(rz<.18)return null;let focal=w*.86,scale=focal/rz;return {x:w/2+rx*scale,y:h*.48+(1.15-y)*scale,scale,depth:rz}}
 function poly(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fill()}
 function drawMachine(m,w,h){let p=project(m.x,0,m.z,w,h);if(!p||p.depth>20)return;let sc=p.scale,ww=1.12*sc,hh=1.9*sc,x=p.x,y=p.y;ctx.save();ctx.globalAlpha=Math.max(.25,Math.min(1,1-p.depth/28));
@@ -82,7 +96,7 @@ ctx.fillStyle='#b5c0c4';ctx.fillRect(x-ww*.08,y-hh*.01,ww*.16,hh*.025);
 if(near===m){ctx.strokeStyle='#e6c28a';ctx.lineWidth=2;ctx.strokeRect(x-ww*.58,y-hh*1.04,ww*1.16,hh*1.13)}
 ctx.restore()}
 function render(){let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-let sky=ctx.createLinearGradient(0,0,0,h*.55);sky.addColorStop(0,'#29343a');sky.addColorStop(1,'#596064');ctx.fillStyle=sky;ctx.fillRect(0,0,w,h*.56);
+let sky=ctx.createLinearGradient(0,0,0,h*.55);sky.addColorStop(0,'#29343a');sky.addColorStop(1,floorDefs[floorIndex].color);ctx.fillStyle=sky;ctx.fillRect(0,0,w,h*.56);
 let horizon=h*.49;ctx.fillStyle='#202a2f';ctx.fillRect(0,horizon,w,h-horizon);
 let fov=w*.86; // perspective floor grid
 ctx.strokeStyle='#38444a';ctx.lineWidth=1;
@@ -93,7 +107,7 @@ ctx.fillStyle='#313b40';ctx.fillRect(0,0,w,Math.max(10,h*.07));ctx.fillStyle='#8
 for(let i=0;i<5;i++){let xx=w*(.12+i*.19);ctx.fillStyle='#d2c49c';ctx.globalAlpha=.24;ctx.fillRect(xx,h*.04,w*.07,3);ctx.globalAlpha=1}
 let sorted=[...machineDefs].sort((a,b)=>b.z-a.z);sorted.forEach(m=>drawMachine(m,w,h));
  // perspective back wall sign
-ctx.fillStyle='#151f25';ctx.fillRect(w*.32,h*.12,w*.36,h*.075);ctx.strokeStyle='#9b8866';ctx.strokeRect(w*.32,h*.12,w*.36,h*.075);ctx.textAlign='center';ctx.fillStyle='#e4d3b2';ctx.font=`bold ${Math.max(12,w*.022)}px Arial`;ctx.fillText('ARCADE CITY',w/2,h*.17);
+ctx.fillStyle='#151f25';ctx.fillRect(w*.32,h*.12,w*.36,h*.075);ctx.strokeStyle='#9b8866';ctx.strokeRect(w*.32,h*.12,w*.36,h*.075);ctx.textAlign='center';ctx.fillStyle='#e4d3b2';ctx.font=`bold ${Math.max(12,w*.022)}px Arial`;ctx.fillText('ARCADE CITY  /  '+floorDefs[floorIndex].short,w/2,h*.17);
  // player HUD vignette
 let vg=ctx.createRadialGradient(w/2,h*.52,h*.1,w/2,h*.52,Math.max(w,h)*.75);vg.addColorStop(.55,'#0000');vg.addColorStop(1,'#05090c88');ctx.fillStyle=vg;ctx.fillRect(0,0,w,h);
 }
@@ -105,11 +119,12 @@ function enterFloor(){ $('overlay').classList.add('hidden');gameActive=true;musi
 function showModal(title,content,buttons){gameActive=false;cancelAnimationFrame(raf);$('overlay').classList.remove('hidden');$('overlay').innerHTML=`<div class="card"><h2>${title}</h2>${content}<div class="actions" id="actions"></div></div>`;let a=$('actions');buttons.forEach(x=>{let b=document.createElement('button');b.textContent=x[0];b.onclick=x[1];a.append(b)})}
 function returnFloor(){ $('overlay').classList.add('hidden');gameActive=true;loop()}
 function award(id,score,detail){let m=machineDefs.find(x=>x.id===id);saveData.plays++;saveData.total+=score;saveData.best[id]=Math.max(saveData.best[id]||0,score);let coins=Math.max(2,Math.floor(score/10));saveData.coins+=coins;
+if(id==='claw'&&score>=80){const prize=['ミニぬいぐるみ','ARCADE CITY キーホルダー','ネオン缶バッジ'][Math.floor(Math.random()*3)];saveData.prizes.push(prize);toast('景品ゲット：'+prize)}
 if(saveData.plays===1)unlock('はじめてのプレイ');if(saveData.plays>=10)unlock('常連プレイヤー');if(Object.keys(saveData.best).length===7)unlock('全機種プレイ');if(score>=150)unlock('ハイスコア');persist();beep(720,.16,'triangle');let area=$('gameArea');area.innerHTML=`<div class="score">${score.toLocaleString()} POINT</div><p>${detail}</p><p>🪙 ${coins}コイン獲得</p><p class="sub">自己ベスト：${saveData.best[id]}</p>`;setActions([['もう一度',()=>startGame(id)],['フロアに戻る',returnFloor]])}
 function unlock(s){if(!saveData.ach.includes(s)){saveData.ach.push(s);toast('実績解除：'+s)}}
 function setActions(items){let a=$('actions');a.innerHTML='';items.forEach(x=>{let b=document.createElement('button');b.textContent=x[0];b.onclick=x[1];a.append(b)})}
 function startGame(id){let m=machineDefs.find(x=>x.id===id);if(!m)return;showModal(m.name,`<p class="sub">${m.sub} / PLAY FEE : FREE</p><div class="game" id="gameArea"><div class="score">${m.emoji}</div><p>${gameDescription(id)}</p></div>`,[['ゲームスタート',()=>runGame(id)],['フロアに戻る',returnFloor]])}
-function gameDescription(id){return ({claw:'アームを左右に動かし、景品の真上でボタンを押そう。',mole:'光ったモグラをタップ。30秒間で何点取れる？',medal:'投入ボタンでメダルを落とし、払い出しを狙おう。',race:'左右にレーン移動して障害物を避け、距離を伸ばそう。',rhythm:'判定ラインに来たタイミングでタップ。',hockey:'左右に打ち分けてCPUより先に3点取ろう。',pinball:'左右のフリッパーでボールを弾き、3球で高得点を狙おう。'})[id]}
+function gameDescription(id){return ({claw:'アームを左右に動かし、景品の真上でボタンを押そう。',mole:'光ったモグラをタップ。30秒間で何点取れる？',medal:'投入ボタンでメダルを落とし、払い出しを狙おう。',race:'左右にレーン移動して障害物を避け、距離を伸ばそう。',rhythm:'判定ラインに来たタイミングでタップ。',hockey:'左右に打ち分けてCPUより先に3点取ろう。',pinball:'左右のフリッパーでボールを弾き、3球で高得点を狙おう。',puzzle:'制限時間内に計算問題へ答えて、正解数を増やそう。'})[id]}
 let timer=null;
 function runGame(id){let area=$('gameArea');area.innerHTML='';let score=0;let status=document.createElement('div');status.className='score';area.append(status);
 function button(t,fn){let b=document.createElement('button');b.textContent=t;b.onclick=fn;area.append(b);return b}
@@ -121,9 +136,10 @@ if(id==='race'){let lane=1,dist=0,ob=[0,1,2].map(()=>({lane:Math.floor(Math.rand
 if(id==='rhythm'){let left=20,taps=0;status.textContent='20 SEC / 0 COMBO';let note=document.createElement('div');note.className='score';note.textContent='♪';area.append(note);button('♪ TAP ♪',()=>{let good=Math.random()>.22;score+=good?15:5;taps++;note.textContent=good?'PERFECT':'GOOD';status.textContent=`${left} SEC / ${score} POINT`;beep(good?660:390,.07)});timer=setInterval(()=>{left--;if(left<=0)finish(score,`プレイ回数 ${taps} 回`);else status.textContent=`${left} SEC / ${score} POINT`},1000)}
 if(id==='hockey'){let you=0,cpu=0;status.textContent='YOU 0 — 0 CPU';let puck=document.createElement('div');puck.className='score';puck.textContent='🏒';area.append(puck);function hit(side){if(Math.random()<.53){you++;puck.textContent='GOAL!'}else{cpu++;puck.textContent='CPU SAVE'}status.textContent=`YOU ${you} — ${cpu} CPU`;beep(you>cpu?650:240,.1);if(you>=3||cpu>=3)finish(you>=3?180:you*35, you>=3?'WIN！ナイスプレー！':'試合終了。次は勝とう！')}button('左へ打つ',()=>hit(-1));button('右へ打つ',()=>hit(1))}
 if(id==='pinball'){let balls=3;status.textContent='BALL 3 / 0 POINT';let ball=document.createElement('div');ball.className='score';ball.textContent='●';area.append(ball);function flip(side){let gain=10+Math.floor(Math.random()*35);score+=gain;if(Math.random()<.24)balls--;ball.textContent=side<0?'↖':'↗';status.textContent=`BALL ${balls} / ${score} POINT`;beep(380+gain*8,.07);if(balls<=0)finish(score,'3球終了！')}button('左フリッパー',()=>flip(-1));button('右フリッパー',()=>flip(1))}
+if(id==='puzzle'){let q=0,left=30;status.textContent='30秒 / 0 POINT';function ask(){if(q>=8){finish(score,'チャレンジ終了！');return}while(area.children.length>1)area.removeChild(area.lastChild);let a=2+Math.floor(Math.random()*18),b=1+Math.floor(Math.random()*12),ans=a+b;status.textContent=`残り ${left} 秒 / ${score} POINT`;let prompt=document.createElement('div');prompt.className='score';prompt.textContent=`${a} + ${b} = ?`;area.append(prompt);let opts=[ans,ans+1,ans-2,ans+3].sort(()=>Math.random()-.5);opts.forEach(v=>button(String(v),()=>{if(v===ans){score+=20;beep(650,.06)}q++;prompt.remove();ask()}))}ask();timer=setInterval(()=>{left--;if(left<=0)finish(score,'時間切れ！');else status.textContent=`残り ${left} 秒 / ${score} POINT`},1000)}
 }
-function records(){let lines=machineDefs.map(m=>`${m.emoji} ${m.name}：${saveData.best[m.id]||0}点`).join('<br>');showModal('プレイ記録',`<div class="game">${lines}<hr><p>プレイ回数：${saveData.plays}</p><p>総獲得スコア：${saveData.total}</p><p>実績：${saveData.ach.join(' / ')||'まだありません'}</p></div>`,[['フロアへ戻る',returnFloor]])}
-function collection(){showModal('景品コレクション',`<div class="game">${saveData.prizes.length?saveData.prizes.map(p=>'🎁 '+p).join('<br>'):'景品はまだありません。クレーンゲームで挑戦しよう。'}</div><p>所持コイン：${saveData.coins}</p>`,[['フロアへ戻る',returnFloor]])}
+function records(){let lines=baseMachineDefs.map(m=>`${m.emoji} ${m.name}：${saveData.best[m.id]||0}点`).join('<br>');showModal('プレイ記録',`<div class="game">${lines}<hr><p>プレイ回数：${saveData.plays}</p><p>総獲得スコア：${saveData.total}</p><p>実績：${saveData.ach.join(' / ')||'まだありません'}</p></div>`,[['フロアへ戻る',returnFloor]])}
+function collection(){showModal('景品コレクション',`<div class="game">${saveData.prizes.length?saveData.prizes.map(p=>'🎁 '+p).join('<br>'):'景品はまだありません。クレーンゲームで挑戦しよう。'}</div><p>所持コイン：${saveData.coins}</p><p class="sub">クレーンゲームで80点以上を獲得すると景品をコレクションに追加できます。</p>`,[['フロアへ戻る',returnFloor]])}
 $('enter').onclick=enterFloor;$('sound').onclick=()=>{sound=!sound;$('sound').textContent='SOUND : '+(sound?'ON':'OFF');if(sound)music()};
 $('use').onclick=()=>{if(near)startGame(near.id)};
 $('records').onclick=records;$('collection').onclick=collection;
@@ -134,6 +150,6 @@ document.querySelectorAll('[data-look]').forEach(b=>{let dir=Number(b.dataset.lo
 let drag=null;canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(drag&&gameActive){player.yaw+=(e.clientX-drag.x)*.006;drag.x=e.clientX;drag.y=e.clientY}});canvas.addEventListener('pointerup',()=>drag=null);
 const oldLoop=loop; // add touch look movement to animation via lightweight interval
 setInterval(()=>{if(gameActive&&held.look)player.yaw+=held.look*.035},16);
-updateStats();render();
+setFloor(0);updateStats();render();
 })();
 </script></body></html>
