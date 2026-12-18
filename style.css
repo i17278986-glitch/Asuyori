@@ -13,3 +13,5 @@
 .game-intro-lead p{color:var(--muted);font-size:1.03rem}
 @media(max-width:580px){.game-keyvisual{border-radius:14px;margin-bottom:24px}.game-keyvisual figcaption{font-size:.78rem;padding:9px 11px}.game-intro-lead{text-align:left}}
 \n/* Student-led identity and philosophy refinements */\n.creator-note{display:inline-block;margin:4px 0 0;padding:7px 12px;border-left:3px solid var(--orange);background:#fffefaad;color:var(--muted);font-size:.88rem;border-radius:0 10px 10px 0}.philosophy-sub{padding-top:10px;border-top:1px solid #ffffff55;font-weight:700}\n
+/* Asuwakoku gallery update */
+.asuwa-gallery{margin:0 auto 28px}.asuwa-image-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.asuwa-image-grid .game-keyvisual{margin:0;min-width:0}.asuwa-image-grid img{aspect-ratio:16/9;object-fit:cover}.asuwa-facts{margin:24px 0}.asuwa-description{max-width:900px;margin:32px auto;padding:24px;background:#fff;border:1px solid var(--line);border-radius:18px}.asuwa-description h2{margin-top:0}@media(max-width:700px){.asuwa-image-grid{grid-template-columns:1fr}.asuwa-description{padding:18px}}
