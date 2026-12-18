@@ -31,3 +31,8 @@ GitHub Pagesへの掲載
 注意
 - ZIPそのものをリポジトリへ置くだけではサイトは更新されません。必ず展開して中身をアップロードしてください。
 - このパッケージを作成しただけではGitHub Pagesへの反映・公開は行われていません。
+
+
+【BASEBALL FRONTIER 404修正版】
+紹介ページ baseball-frontier.html の「ブラウザでプレイする」は、同じ階層の baseball-frontier-play.html を開きます。
+GitHub Pagesへ反映する際は、baseball-frontier-play.html を含むZIP内のファイル・フォルダを、リポジトリの Asuyori フォルダ直下へ配置してください。

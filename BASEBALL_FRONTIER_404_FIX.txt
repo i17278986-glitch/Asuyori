@@ -1,0 +1,18 @@
+BASEBALL FRONTIER 404修正内容
+==============================
+原因:
+紹介ページ baseball-frontier.html のプレイボタンが、ネストした baseball-frontier/index.html に依存していました。
+GitHub Pagesへの配置時にこのフォルダが欠落・階層違いになると404になります。
+
+修正:
+1. ルート直下に baseball-frontier-play.html を追加。
+2. ゲーム本体のHTML/CSS/JavaScriptを1ファイルにまとめ、ネストしたフォルダへの依存を解消。
+3. 紹介ページのプレイボタンを baseball-frontier-play.html に変更。
+4. 既存の baseball-frontier/ フォルダとZIP配布ファイルは保持。
+5. ルート直下の単独ページではService Worker登録を無効化し、サイト全体のキャッシュとの干渉を避ける。
+
+GitHub Pagesへの配置:
+ZIP内のファイルとフォルダを Asuyori リポジトリの main ブランチ直下へ配置。
+baseball-frontier.html と baseball-frontier-play.html が同じ階層にあること。
+GitHub Pagesの反映後、紹介ページからプレイボタンを確認してください。
+注: この環境からユーザーのGitHubリポジトリへの直接反映は行っていません。
