@@ -37,7 +37,7 @@ canvas{width:100%;height:100%;display:block;touch-action:none}
 #toast{position:absolute;top:60px;left:50%;transform:translateX(-50%);background:#19272d;border:1px solid #c8aa76;border-radius:6px;padding:8px 13px;z-index:20;opacity:0;transition:.2s;pointer-events:none;font-size:12px}
 @media(max-width:650px){#app{padding:4px;gap:4px}header{height:45px;padding:0 8px}.brand{font-size:15px}.status{gap:7px;font-size:11px}#bottom .note{display:none}#movePad{left:7px;bottom:62px;transform:scale(.9);transform-origin:bottom left}#lookPad{right:7px;bottom:65px}#use{right:10px;bottom:12px;padding:9px}#prompt{bottom:14px;font-size:11px}.card{padding:14px}}
 </style></head>
-<body><div id="app">
+<body><div style="position:fixed;z-index:30;top:8px;left:8px;right:8px;max-width:720px;margin:auto;padding:8px 12px;border:1px solid #42515a;border-radius:10px;background:#17232c;color:#e9edf0;font:13px/1.5 Arial,sans-serif;opacity:.96">ARCADE CITY｜第1弾の収録版。現在は今後の3D施設リニューアルを構想・設計中です。<a href="apps.html" style="color:#80c9c8;margin-left:8px">あすよりへ戻る</a></div><div id="app">
 <header><div class="brand">ARCADE CITY <small>ENTERTAINMENT COMPLEX</small></div><div class="status"><span>COIN <b id="coins">0</b></span><span>BEST <b id="best">0</b></span><span>ACH <b id="ach">0</b></span></div></header>
 <div id="viewport"><canvas id="view"></canvas>
 <div id="topline"><span class="tag" id="floorLabel">1F / MAIN FLOOR</span><div id="floorNav" aria-label="フロア移動"></div><span class="tag" style="display:none">WASD 移動</span></div><div id="reticle"></div>
